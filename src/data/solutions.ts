@@ -20,7 +20,6 @@ const howSteps = (pillars: Pillar[]) =>
 
 const howFor = (pillars: Pillar[]) => ({
   title: 'Fast to draft. Faster to trust',
-  eyebrow: 'How your team works with FinSynth',
   steps: howSteps(pillars),
 })
 
@@ -93,14 +92,12 @@ export const SOLUTIONS = {
     lede: 'FinSynth is auditable AI research infrastructure, purpose-built for hedge fund research teams. Its AI agent runs complex institutional-grade workflows like idea generation, model builds, comps and earnings updates, tracing every output back to its source.',
     strategiesLead: 'Built to work across strategies',
     strategies: ['Long/short', 'Value', 'Event-driven', 'Activist', 'Credit', 'Multi-strategy'],
-    useCasesHead: { eyebrow: 'Use cases', title: 'Where FinSynth fits into hedge fund research' },
+    useCasesHead: { title: 'Where FinSynth fits into hedge fund research' },
     // Each row's paragraph is split into scenes; each scene names the screen that shows it. The key is the row's anchor.
     workflows: [
       {
         key: 'idea-generation',
-        num: '01',
         name: 'Screening and idea generation',
-        outcome: 'Surface your next idea from the whole universe',
         scenes: [
           {
             visual: 'screen',
@@ -115,9 +112,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'get-up-to-speed',
-        num: '02',
         name: 'Get up to speed',
-        outcome: 'Form a view on a new name in an afternoon',
         scenes: [
           {
             visual: 'overview',
@@ -131,9 +126,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'models-diligence',
-        num: '03',
         name: 'Models and diligence',
-        outcome: 'Model, value and pressure-test a name in your own template',
         scenes: [
           {
             visual: 'modelbuild',
@@ -152,9 +145,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'monitoring-updates',
-        num: '04',
         name: 'Monitoring and updates',
-        outcome: 'Stay on top of every name in your book',
         scenes: [
           {
             visual: 'earnings',
@@ -174,7 +165,6 @@ export const SOLUTIONS = {
     useCasesMore: { lead: '+ Hundreds more', rest: 'research workflows, all in one agent' },
     how: {
       title: 'Fast to draft. Faster to trust',
-      eyebrow: 'How your team works with FinSynth',
       // approved copy, word for word
       steps: [
         {
@@ -223,7 +213,7 @@ export const SOLUTIONS = {
       text: '“We’re seeing the actual leverage of an AI tool, the outputs aren’t just good-looking, they’re easily verifiable.”',
       who: 'L/S Portfolio Manager',
     },
-    faqHead: { eyebrow: 'FAQ', title: 'Questions hedge fund teams ask' },
+    faqHead: { title: 'Questions hedge fund teams ask' },
     faqs: [
       {
         q: 'What is FinSynth?',
@@ -271,15 +261,12 @@ export const SOLUTIONS = {
     strategiesLead: 'Built to work across investment styles',
     strategies: ['Value', 'Growth', 'Quality', 'Income', 'Core'],
     useCasesHead: {
-      eyebrow: 'Use cases',
       title: 'Where FinSynth fits into asset management research',
     },
     workflows: [
       {
         key: 'idea-generation',
-        num: '01',
         name: 'Screening and idea generation',
-        outcome: 'Surface your next idea from the whole universe',
         scenes: [
           {
             visual: 'screen',
@@ -294,9 +281,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'get-up-to-speed',
-        num: '02',
         name: 'Get up to speed',
-        outcome: 'Form a view on a new name in an afternoon',
         scenes: [
           {
             visual: 'overview',
@@ -306,9 +291,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'models-valuation',
-        num: '03',
         name: 'Models and valuation',
-        outcome: 'Skip the spreading and start at the forecasts',
         scenes: [
           {
             visual: 'comps',
@@ -322,9 +305,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'investment-memos',
-        num: '04',
         name: 'Investment memos',
-        outcome: 'From research to a committee-ready memo',
         scenes: [
           {
             visual: 'memo',
@@ -339,9 +320,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'monitoring-reviews',
-        num: '05',
         name: 'Monitoring and holding reviews',
-        outcome: 'Know whether the original thesis still holds',
         scenes: [
           {
             visual: 'earnings',
@@ -397,7 +376,7 @@ export const SOLUTIONS = {
       text: '“It cut my model build time by 80%. What used to be two days of pulling numbers and building, I get through in an afternoon now.”',
       who: 'Long Only Analyst',
     },
-    faqHead: { eyebrow: 'FAQ', title: 'Questions asset management teams ask' },
+    faqHead: { title: 'Questions asset management teams ask' },
     faqs: [
       {
         q: 'What is FinSynth?',
@@ -449,13 +428,11 @@ export const SOLUTIONS = {
       'Independent research',
       'Research service providers',
     ],
-    useCasesHead: { eyebrow: 'Use cases', title: 'Where FinSynth fits into sell-side research' },
+    useCasesHead: { title: 'Where FinSynth fits into sell-side research' },
     workflows: [
       {
         key: 'initiations',
-        num: '01',
         name: 'Initiations',
-        outcome: 'Initiate on a new name in days, not weeks',
         scenes: [
           {
             visual: 'overview',
@@ -497,9 +474,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'models-valuation',
-        num: '02',
         name: 'Models and valuation',
-        outcome: 'Build, extend and roll forward every coverage model',
         scenes: [
           {
             visual: 'comps',
@@ -513,9 +488,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'earnings-notes',
-        num: '03',
         name: 'Earnings notes',
-        outcome: 'From preview to published note, every results season',
         scenes: [
           {
             visual: 'memo',
@@ -563,9 +536,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'thematic-reports',
-        num: '04',
         name: 'Thematic and sector reports',
-        outcome: 'Pull a sector-wide view together in days',
         scenes: [
           {
             visual: 'screen',
@@ -588,9 +559,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'client-requests',
-        num: '05',
         name: 'Client requests',
-        outcome: 'Answer the client’s question the same afternoon',
         scenes: [
           {
             visual: 'thesis',
@@ -642,7 +611,7 @@ export const SOLUTIONS = {
       text: '“Results season used to mean late nights rebuilding the model and checking every number twice. Now the note is drafted, sourced and ready for review before the morning meeting.”',
       who: 'Equity Research Analyst',
     },
-    faqHead: { eyebrow: 'FAQ', title: 'Questions sell-side research teams ask' },
+    faqHead: { title: 'Questions sell-side research teams ask' },
     faqs: [
       {
         q: 'What is FinSynth?',
@@ -690,15 +659,12 @@ export const SOLUTIONS = {
     strategiesLead: 'Built to work across the portfolio',
     strategies: ['Public equities', 'Direct deals', 'Co-investments'],
     useCasesHead: {
-      eyebrow: 'Use cases',
       title: 'Where FinSynth fits into family office research',
     },
     workflows: [
       {
         key: 'get-up-to-speed',
-        num: '01',
         name: 'Get up to speed',
-        outcome: 'Form a view on a new name in an afternoon',
         scenes: [
           {
             visual: 'overview',
@@ -708,9 +674,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'diligence',
-        num: '02',
         name: 'Diligence',
-        outcome: 'Test public ideas and work through private deals',
         scenes: [
           {
             visual: 'thesis',
@@ -731,9 +695,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'valuation',
-        num: '03',
         name: 'Valuation',
-        outcome: 'Value public holdings and private deals against listed peers',
         scenes: [
           {
             visual: 'comps',
@@ -747,9 +709,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'investment-memos',
-        num: '04',
         name: 'Investment memos',
-        outcome: 'From research to a decision-ready memo',
         scenes: [
           {
             visual: 'memo',
@@ -791,9 +751,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'monitoring-updates',
-        num: '05',
         name: 'Monitoring and updates',
-        outcome: 'Every holding’s results in your model, the day they land',
         scenes: [
           {
             visual: 'earnings',
@@ -849,7 +807,7 @@ export const SOLUTIONS = {
       text: '“We’re a small team looking at listed names and private deals at the same time. FinSynth lets us go a lot deeper on both without adding people.”',
       who: 'Family Office Investment Director',
     },
-    faqHead: { eyebrow: 'FAQ', title: 'Questions family office teams ask' },
+    faqHead: { title: 'Questions family office teams ask' },
     faqs: [
       {
         q: 'What is FinSynth?',
@@ -896,15 +854,13 @@ export const SOLUTIONS = {
     lede: 'FinSynth is auditable AI research infrastructure, purpose-built for private markets investment teams. Its AI agent runs complex institutional-grade workflows like deal screening, due diligence, financial spreading and IC memos, on public information and your own documents, tracing every output back to its source.',
     strategiesLead: 'Built to work across strategies',
     strategies: ['Buyout', 'Growth equity', 'Private credit'],
-    useCasesHead: { eyebrow: 'Use cases', title: 'Where FinSynth fits into the deal process' },
+    useCasesHead: { title: 'Where FinSynth fits into the deal process' },
     // the drawn screens are the public-company set (Crocs); a private deal's
     // CIM pages and dataroom are a visual still to draw
     workflows: [
       {
         key: 'deal-screening',
-        num: '01',
         name: 'Deal screening',
-        outcome: 'A first read on every deal that lands',
         scenes: [
           {
             visual: 'overview',
@@ -933,9 +889,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'due-diligence',
-        num: '02',
         name: 'Due diligence',
-        outcome: 'Work through the full dataroom in hours, not weeks',
         scenes: [
           {
             visual: 'thesis',
@@ -950,9 +904,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'spreading-valuation',
-        num: '03',
         name: 'Spreading and valuation',
-        outcome: 'Every period spread, modelled and benchmarked',
         scenes: [
           {
             visual: 'modelbuild',
@@ -966,9 +918,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'credit-ic-memos',
-        num: '04',
         name: 'Credit and IC memos',
-        outcome: 'Drafted in your template, ready for committee',
         scenes: [
           {
             visual: 'memo',
@@ -1006,9 +956,7 @@ export const SOLUTIONS = {
       },
       {
         key: 'portfolio-monitoring',
-        num: '05',
         name: 'Portfolio monitoring',
-        outcome: 'Portfolio packs normalised, quarter on quarter',
         scenes: [
           {
             visual: 'earnings',
@@ -1056,7 +1004,7 @@ export const SOLUTIONS = {
       text: '“Our associates basically stopped doing tie-outs. Click a number in the IC memo and it opens the right page of the CIM.”',
       who: 'Private Equity Fund',
     },
-    faqHead: { eyebrow: 'FAQ', title: 'Questions private markets teams ask' },
+    faqHead: { title: 'Questions private markets teams ask' },
     faqs: [
       {
         q: 'What is FinSynth?',

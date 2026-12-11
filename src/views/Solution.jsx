@@ -27,28 +27,8 @@ function Tick() {
   )
 }
 
-/* `icon` leads the name with a document glyph, for the head of a cited
-   excerpt; the glyph shows on the glass panels only */
-function Src({ children, icon = false }) {
-  return (
-    <span className={`sol-src${icon ? ' sol-src--doc' : ''}`}>
-      {icon && (
-        <svg
-          className="sol-src-ico"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5L9.5 1.75Z" />
-          <path d="M9.5 1.75V5h3.25M5.75 8.25h4.5M5.75 10.75h3" />
-        </svg>
-      )}
-      {children}
-    </span>
-  )
+function Src({ children }) {
+  return <span className="sol-src">{children}</span>
 }
 
 /* a tick clock that starts once the stage is in view; reduced motion holds
@@ -155,7 +135,7 @@ function useWire(ref, t, chipSel) {
       const a = chip.getBoundingClientRect()
       const d = card.getBoundingClientRect()
       const b = mark.getClientRects()[0] || mark.getBoundingClientRect()
-      /* a card that sits under the chip (the larger card on the glass) takes
+      /* a card that sits under the chip takes
          the wire on its top edge, just right of the chip, so the line drops
          down the panel's margin and not across the chips below; a card
          beside the chip takes it on its left edge, level with the lit line */
@@ -354,7 +334,7 @@ function ScreenVisual({
       {c ? (
         <div className="sol-panel sol-aside sol-excerpt sol-excerpt--cite" key={t}>
           <div className="sol-aside-head">
-            <Src icon>{c.doc}</Src>
+            <Src>{c.doc}</Src>
             <span>{c.where}</span>
           </div>
           <div className="sol-panel-in">
@@ -809,7 +789,6 @@ function ModelBuildVisual() {
         </div>
         <div className="sol-panel-in">
           <div className="sol-pane-body">
-            {/* the agent's running line, which its result replaces once the build is done */}
             <p className="sol-pane-say" key={done ? 'done' : 'run'}>
               {done
                 ? 'History ties out across the three years. The forecast columns are yours'
@@ -854,8 +833,8 @@ const COMPS_PEERS = COMPS.filter((p) => !p.self && !p.fx)
 
 function CompsVisual() {
   const ref = useRef(null)
-  /* a quicker fill (feedback: the result can come sooner); the hold stretches
-     so the motion still plays once per scene rather than looping inside it */
+  /* the hold stretches so the motion plays once per scene rather than looping
+     inside it */
   const TICK = 340
   const HOLD = Math.max(8, Math.ceil(SCENE_MS / TICK) + 1 - COMPS_PEERS.length * 2)
   const t = useTicks(COMPS_PEERS.length * 2 + HOLD, TICK, ref)
@@ -1016,7 +995,7 @@ function ThesisVisual({
       </div>
       <div className="sol-panel sol-aside sol-excerpt sol-excerpt--cite" key={t}>
         <div className="sol-aside-head">
-          <Src icon>{pt.doc}</Src>
+          <Src>{pt.doc}</Src>
           <span>{pt.where}</span>
         </div>
         <div className="sol-panel-in">
@@ -1193,53 +1172,7 @@ function FrameHead({ title }) {
   )
 }
 
-/* a use case row: its name as the title, then one paragraph of the scenes'
-   copy (the outcome no longer leads it; it stays in the data unused). The
-   stage runs through
-   the use case's scenes on its own clock; the copy no longer lights sentence
-   by sentence and the row number is gone from the eyebrow line */
-/* The stage ground behind each use case's screens, as switchable variants.
-   'city' sets a city street view behind the screens. Its file is still a 698px
-   pasted preview: swap in the full size download from its source before shipping.
-   'stone' sets a near-black stone texture behind the screens and 'light' a soft
-   blue light, both photos with their top and bottom softly blurred (Unsplash
-   License, files in /assets/img/stages); 'cream' is a pale warm ground; 'blue'
-   is the earlier gradient. Preview with ?stage=city, stone, light, cream or blue */
-/* 'places' gives every use case its own ground instead of one photo repeated:
-   real buildings in the hero's stone family (the Wall Street canyon, the
-   exchange's columns, the hero's capital, a stone facade), all pulled to one
-   warm dark tone so the four read as a set. They are crops of two files already
-   in the repo; a full size original per use case would be sharper */
-/* the blue ground is the default again (feedback: restore the bg blue);
-   ?stage=city is the blurred building photo */
-const STAGE_DEFAULT = 'blue'
-const STAGES = ['places', 'city', 'stone', 'light', 'cream', 'blue']
-const WALL = '/assets/img/wall-street-bw.webp'
-const STAGE_PLACES = [
-  { src: WALL, pos: '50% 50%', zoom: 1 },
-  { src: WALL, pos: '88% 62%', zoom: 1.9 },
-  { src: 'hero', pos: '30% 50%', zoom: 1 },
-  { src: WALL, pos: '8% 38%', zoom: 1.9 },
-]
-const STAGE_PHOTOS = {
-  city: '/assets/img/stages/city-street-LOWRES-PREVIEW.png',
-  stone: '/assets/img/stages/stone-black.jpg',
-  light: '/assets/img/stages/blue-light.jpg',
-}
-
-/* The screens on the stage, as switchable variants. 'glass' is frosted glass:
-   each panel a translucent shell that blurs the ground behind it, its title on
-   the glass and its content on a white card set inside; 'solid' is the earlier
-   white panel. Preview with ?panel=glass or solid */
-/* the blue ground carries the white panel, the photos the glass one */
-const panelDefault = (stage) => (stage === 'blue' ? 'solid' : 'glass')
-const PANELS = ['glass', 'solid']
-/* the grounds dark enough that the glass carries white type */
-const STAGE_DARK = ['places', 'stone', 'light']
-
-function Workflow({ w, flip, stage, panel, index = 0, heroSrc }) {
-  const place = stage === 'places' ? STAGE_PLACES[index % STAGE_PLACES.length] : null
-  const photo = place ? (place.src === 'hero' ? heroSrc : place.src) : STAGE_PHOTOS[stage]
+function Workflow({ w, flip }) {
   const cycled = useRef(false)
   const ref = useReveal({ threshold: 0.12 })
   const stageRef = useRef(null)
@@ -1254,21 +1187,7 @@ function Workflow({ w, flip, stage, panel, index = 0, heroSrc }) {
         <p className="sol-work-body">{w.scenes.map((s) => s.copy).join(' ')}</p>
       </div>
       <div className="sol-work-visual sol-reveal" style={{ '--d': '.12s' }}>
-        <div
-          className={`sol-scenes${place ? ' sol-scenes--places' : ''}${photo ? ' sol-scenes--photo' : stage === 'cream' ? ' sol-scenes--cream' : ''}${panel === 'glass' ? ` sol-scenes--glass${STAGE_DARK.includes(stage) ? ' sol-scenes--dark' : ''}` : ''}`}
-          ref={stageRef}
-        >
-          {photo && (
-            <div className="sol-scenes-bg" aria-hidden="true">
-              <img
-                src={photo}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                style={place ? { '--bg-pos': place.pos, '--bg-zoom': place.zoom } : undefined}
-              />
-            </div>
-          )}
+        <div className="sol-scenes" ref={stageRef}>
           <RestCtx.Provider value={!cycled.current}>
             <div className="sol-scene" key={t}>
               <Visual {...scene.props} />
@@ -1280,65 +1199,11 @@ function Workflow({ w, flip, stage, panel, index = 0, heroSrc }) {
   )
 }
 
-/* ── the light dress (.sol-v3, the default; ?v=2 and ?v=1 are the earlier
-   ones) ── a split hero on the page's own ground (title left, lede and buttons
-   right), the product on a rounded image panel under it, then the use cases as
-   a grid of cards, each with its live screens on top and the copy below */
-function UseCaseCard({ w }) {
-  const cycled = useRef(false)
-  const stageRef = useRef(null)
-  const t = useTicks(w.scenes.length, SCENE_MS, stageRef)
-  if (t !== 0) cycled.current = true
-  const scene = w.scenes[t]
-  const Visual = VISUALS[scene.visual]
-  return (
-    <article className="sol3-card" id={w.key}>
-      <div className="sol3-stage">
-        <div className="sol-scenes" ref={stageRef}>
-          <RestCtx.Provider value={!cycled.current}>
-            <div className="sol-scene" key={t}>
-              <Visual {...scene.props} />
-            </div>
-          </RestCtx.Provider>
-        </div>
-      </div>
-      <div className="sol3-card-copy">
-        {/* one heading and one text, as on the shipped page */}
-        <h3>{w.name}</h3>
-        <p className="sol3-card-body">{w.scenes.map((s) => s.copy).join(' ')}</p>
-      </div>
-    </article>
-  )
-}
-
-function LightTop({ sol, lines, stage, panel, cards, heroParam, fold, heroSrc }) {
-  /* the use cases as split rows that alternate sides, the first with its
-     animation on the left (feedback: right and left format), on the building
-     blue ground; ?stage=city is the building photo behind blurred glass panels; ?cases=cards is the card grid */
+function LightTop({ sol }) {
   const worksRef = useReveal({ threshold: 0.05 })
-  /* the hero shows the model update where the page has one, else its first screen */
-  const scenes = sol.workflows.flatMap((w) => w.scenes)
-  const heroScene = scenes.find((s) => s.visual === 'earnings') || scenes[0]
-  const HeroVisual = VISUALS[heroScene.visual]
-  /* the wave image is the hero's own ground (feedback: should this be the bg
-     of the hero); ?hero=band keeps it as a slim band under the copy, and
-     ?hero=screen puts the screen back on it */
-  const heroScreen = heroParam === 'screen'
-  const heroWave = heroParam !== 'screen' && heroParam !== 'band'
-  /* the panel's ground is fluted glass drawn live (feedback: use these dial
-     values for this bg); ?hero=wave keeps the wave image */
-  const heroGlass = heroWave && heroParam !== 'wave'
-  /* the glass is the hero's whole ground, rail to rail, with the strategies
-     on their own strip under it (feedback: use the animation in the bg, a
-     separate strip for the strategies); ?hero=panel is the boxed panel */
-  const heroBg = heroGlass && heroParam !== 'panel'
-  /* the first screen under the navbar holds the glass, the strategies strip
-     and the use cases title band (feedback: want this and above visible in
-     the hero); ?fold=off is the hero only as tall as its copy */
-  const heroFold = heroBg && fold
   const strats = sol.strategies && (
-    <div className="sol3-strats">
-      <span className="sol3-strats-lead">{sol.strategiesLead}</span>
+    <div className="sol-strats">
+      <span className="sol-strats-lead">{sol.strategiesLead}</span>
       <ul>
         {sol.strategies.map((name) => (
           <li key={name}>{name}</li>
@@ -1348,22 +1213,19 @@ function LightTop({ sol, lines, stage, panel, cards, heroParam, fold, heroSrc })
   )
   return (
     <>
-      <header
-        className={`sol3-hero wrap${heroWave ? ' sol3-hero--wave' : ''}${heroGlass ? ' sol3-hero--glass' : ''}${heroBg ? ' sol3-hero--bg' : ''}${heroFold ? ' sol3-hero--fold' : ''}`}
-      >
-        <div className="sol3-hero-in">
-          {heroGlass && <FlutedGlass />}
-          <div className="sol3-hero-row">
+      <header className="sol-hero wrap">
+        <div className="sol-hero-in">
+          <FlutedGlass />
+          <div className="sol-hero-row">
             {/* the badge rides in the title's column, so it stays on the title
                 however tall the lede beside it runs */}
-            <div className="sol3-hero-head">
+            <div className="sol-hero-head">
               <p className="sol-eyebrow">FinSynth for {sol.name}</p>
-              <h1 className="sol3-hero-title">{sol.title}</h1>
+              <h1 className="sol-hero-title">{sol.title}</h1>
             </div>
-            <div className="sol3-hero-side">
-              <p className="sol3-hero-body">{sol.lede}</p>
-              {/* the shipped page's pair: Talk to Us solid, Try for free outlined */}
-              <div className="sol3-ctas">
+            <div className="sol-hero-side">
+              <p className="sol-hero-body">{sol.lede}</p>
+              <div className="sol-ctas">
                 <a
                   className="hero-s2-cta"
                   href={BOOK_URL}
@@ -1398,230 +1260,43 @@ function LightTop({ sol, lines, stage, panel, cards, heroParam, fold, heroSrc })
               </div>
             </div>
           </div>
-          {heroWave && !heroBg && strats}
         </div>
-        {heroScreen && (
-          <div className="sol3-show">
-            <div className="sol3-show-in">
-              <div className="sol-scenes">
-                <RestCtx.Provider value>
-                  <div className="sol-scene">
-                    <HeroVisual {...heroScene.props} />
-                  </div>
-                </RestCtx.Provider>
-              </div>
-            </div>
-          </div>
-        )}
-        {!heroScreen && !heroWave && (
-          <div className="sol3-show sol3-show--band" aria-hidden="true" />
-        )}
-        {(!heroWave || heroBg) && strats}
+        {strats}
       </header>
 
-      {/* the landing page's section break: a full-width rule with a node on
-          each rail */}
-      {lines && <SectionRule />}
+      <SectionRule />
 
-      <section className="wrap sol3-cases" id="use-cases">
-        {/* the card grid keeps its centred head above; the rows carry theirs
-            inside the frame, as the landing page's sections do */}
-        {cards && sol.useCasesHead && (
-          <div className="sol3-cases-head">
-            <p className="sol-eyebrow">{sol.useCasesHead.eyebrow}</p>
-            <h2>{sol.useCasesHead.title}</h2>
-          </div>
-        )}
-        {cards ? (
-          <>
-            <div className="sol3-grid">
-              {sol.workflows.map((w) => (
-                <UseCaseCard key={w.key} w={w} />
-              ))}
-            </div>
-            {sol.useCasesMore && (
-              <p className="sol3-more">
-                <span>{sol.useCasesMore.lead}</span> {sol.useCasesMore.rest}
-              </p>
-            )}
-          </>
-        ) : (
-          <div className="x4e-frame sol-works sol3-rows" ref={worksRef}>
-            {sol.useCasesHead && <FrameHead title={sol.useCasesHead.title} />}
-            {sol.workflows.map((w, i) => (
-              <Workflow
-                key={w.key}
-                w={w}
-                flip={i % 2 === 0}
-                stage={stage}
-                panel={panel}
-                index={i}
-                heroSrc={heroSrc}
-              />
-            ))}
-            {sol.useCasesMore && (
-              <p className="sol-works-more">
-                <span>{sol.useCasesMore.lead}</span> {sol.useCasesMore.rest}
-              </p>
-            )}
-          </div>
-        )}
+      <section className="wrap sol-cases" id="use-cases">
+        <div className="x4e-frame sol-works sol-rows" ref={worksRef}>
+          {sol.useCasesHead && <FrameHead title={sol.useCasesHead.title} />}
+          {sol.workflows.map((w, i) => (
+            <Workflow key={w.key} w={w} flip={i % 2 === 0} />
+          ))}
+          {sol.useCasesMore && (
+            <p className="sol-works-more">
+              <span>{sol.useCasesMore.lead}</span> {sol.useCasesMore.rest}
+            </p>
+          )}
+        </div>
       </section>
     </>
   )
 }
 
-/* The dress switches are read from the URL after hydration, so the server
-   render and the first client render are both the default dress */
-const NO_QUERY = new URLSearchParams()
-function useQuery() {
-  const [q, setQ] = useState(NO_QUERY)
-  useEffect(() => {
-    setQ(new URLSearchParams(window.location.search))
-  }, [])
-  return q
-}
-
-export default function Solution({ slug, heroSrc }) {
+export default function Solution({ slug }) {
   const sol = SOLUTIONS[slug]
-  const q = useQuery()
-  const stageParam = q.get('stage')
-  const stage = STAGES.includes(stageParam) ? stageParam : STAGE_DEFAULT
-  /* the hero photo's wash: 'brown' is a warm dark brown tint (feedback: brown
-     instead of blue); 'blue' is the earlier navy one. Preview with ?tint=blue */
-  const tint = q.get('tint') === 'blue' ? 'blue' : 'brown'
-  const panelParam = q.get('panel')
-  const panel = PANELS.includes(panelParam) ? panelParam : panelDefault(stage)
-  /* the page's quieter dress (one frame, one accent heading, an outlined
-     second button, how it works without icon tiles); ?v=1 is the earlier one */
-  const vParam = q.get('v')
-  const v2 = vParam !== '1'
-  /* the light dress on top of it (split hero on the page ground, use cases as
-     split rows); ?v=2 is the photo hero with the split rows */
-  const v3 = vParam !== '1' && vParam !== '2'
-  /* the landing page's section lines on the light dress: the two page rails,
-     a rule between every section and a node where they meet; ?lines=off is the
-     dress without them */
-  const lines = v3 && q.get('lines') !== 'off'
-  const worksRef = useReveal({ threshold: 0.05 })
 
   if (!sol) return null
 
   return (
-    <div
-      className={`mainContainer${v2 ? ' sol-v2' : ''}${v3 ? ' sol-v3' : ''}${lines ? ' sol-lines' : ''}`}
-    >
+    <div className="mainContainer sol">
       <div className="page-rails" aria-hidden="true">
         <span className="rail rail-left" />
         <span className="rail rail-right" />
       </div>
       <Navbar />
       <main className="sol-page">
-        {v3 ? (
-          <LightTop
-            sol={sol}
-            lines={lines}
-            stage={stage}
-            panel={panel}
-            cards={q.get('cases') === 'cards'}
-            heroParam={q.get('hero')}
-            fold={q.get('fold') !== 'off'}
-            heroSrc={heroSrc}
-          />
-        ) : (
-          <>
-            {/* the hero as a full-bleed photo of a stone capital, darkened, with
-            the copy centred on it like the home hero's cell. No Excel grid behind it:
-            the solutions heroes stay plain */}
-            <header
-              className={`sol-hero sol-hero--photo${tint === 'brown' ? ' sol-hero--brown' : ''}`}
-            >
-              <div className="sol-hero-bg" aria-hidden="true">
-                <img src={heroSrc} alt="" loading="eager" fetchpriority="high" />
-              </div>
-              <div className="sol-hero-copy wrap">
-                <p className="sol-eyebrow">{sol.name}</p>
-                <h1 className="sol-hero-title">{sol.title}</h1>
-                <p className="sol-hero-lede">{sol.lede}</p>
-                <div className="sol-hero-ctas">
-                  <a
-                    className="hero-s2-cta"
-                    href={BOOK_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Talk to Us
-                  </a>
-                  {/* the home hero's second button, word for word: the self-serve
-                  path names the price, and the arrow only shows on hover */}
-                  <a
-                    className="hero-s2-cta hero-s2-cta--ghost"
-                    href={APP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Try for free
-                    <svg
-                      className="hero-s2-cta-arrow"
-                      viewBox="0 0 16 16"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <path
-                        d="M2.5 8h10M9 4.5 12.5 8 9 11.5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                {/* the strategies the page serves, as pills under the buttons */}
-                {sol.strategies && (
-                  <div className="sol-chips">
-                    <span className="sol-chips-lead">{sol.strategiesLead}</span>
-                    <ul>
-                      {sol.strategies.map((name) => (
-                        <li key={name}>{name}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </header>
-            {/* no rule under the hero: the dark block's own edge is the rule, and
-            the rule's guide nodes would straddle the photo */}
-
-            {/* the use cases in one hairline frame on the page's grey ground, head
-            band on top, then the rows split down the middle like the home
-            page's Excel pane: copy on one side, the stage filling the other */}
-            <section className="wrap sol-works-wrap" id="use-cases">
-              <div className="x4e-frame sol-works" ref={worksRef}>
-                {sol.useCasesHead && <FrameHead title={sol.useCasesHead.title} />}
-                {sol.workflows.map((w, i) => (
-                  <Workflow
-                    key={w.key}
-                    w={w}
-                    flip={i % 2 === 1}
-                    stage={stage}
-                    panel={panel}
-                    index={i}
-                    heroSrc={heroSrc}
-                  />
-                ))}
-                {/* the line under the rows: the four are the shape of the work,
-                not the whole of it */}
-                {sol.useCasesMore && (
-                  <p className="sol-works-more">
-                    <span>{sol.useCasesMore.lead}</span> {sol.useCasesMore.rest}
-                  </p>
-                )}
-              </div>
-            </section>
-          </>
-        )}
+        <LightTop sol={sol} />
 
         {sol.how && <SectionRule />}
         {sol.how && (
