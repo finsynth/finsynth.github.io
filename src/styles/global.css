@@ -4700,163 +4700,111 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 @media (max-width: 900px) {
   .hw-head { flex-direction: column; align-items: flex-start }
 }
-/* ── the solution page's quieter dress (.sol-v2, the default; ?v=1 is the
-   earlier one) ── */
-/* one frame: the section frames carry the page, so the outer rails and the
-   nodes where the rules met them step aside */
-.sol-v2:not(.sol-lines) .page-rails, .sol-v2:not(.sol-lines) .section-rule .guide-node { display: none }
-/* with the landing page's lines (.sol-lines) the hero closes onto a rule, so
-   it carries its own space underneath */
-.sol-lines .sol3-hero { padding-bottom: clamp(56px, 7vw, 96px) }
-/* the light dress centres the how it works title in its band (feedback) */
-.sol-v3 .sol-how .x4e-head { justify-content: center; align-items: center }
-.sol-v3 .sol-how .x4e-head-copy { text-align: center }
+/* ── solution pages (.sol on the page wrapper) ── */
+/* the how it works title centred in its band */
+.sol .sol-how .x4e-head { justify-content: center; align-items: center }
+.sol .sol-how .x4e-head-copy { text-align: center }
 /* one accent heading: the use cases keep the blue last word, the rest are ink */
-.sol-v2 .ttl-hl { color: inherit }
-.sol-v2 .sol-works .ttl-hl { color: var(--accent) }
-/* how it works without the eight identical icon tiles: title and line only */
-/* (the light dress keeps the icons: feedback, restore them) */
-.sol-v2:not(.sol-v3) .hw-card { display: block }
-.sol-v2:not(.sol-v3) .hw-card .hw-pico { display: none }
-.sol-v2:not(.sol-v3) .hw-card h4 { margin-top: 0 }
-/* and without the hole: the short column's two cards share its full height,
-   and the frame closes on all four sides again */
+.sol .ttl-hl { color: inherit }
+.sol .sol-works .ttl-hl { color: var(--accent) }
+/* the short column's two cards share its full height, and the frame closes on
+   all four sides */
 @media (min-width: 901px) {
-  .sol-v2 .hw-grid-col:last-child .hw-cards:has(> li:nth-child(2):last-child) { grid-template-rows: 1fr 1fr }
-  .sol-v2 .hw-cards > li:nth-child(2):last-child { border-bottom: 0 }
-  .sol-v2 .hw--grid .x4e-frame { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair) }
-  .sol-v2 .hw--grid .x4e-head { border-right: 0 }
-  .sol-v2 .hw--grid .hw-grid-col:not(:last-child) { border-bottom: 0 }
-  .sol-v2 .hw--grid .hw-grid-col:last-child .hw-grid-head,
-  .sol-v2 .hw--grid .hw-grid-col:last-child .hw-cards > li { border-right: 0 }
+  .sol .hw-grid-col:last-child .hw-cards:has(> li:nth-child(2):last-child) { grid-template-rows: 1fr 1fr }
+  .sol .hw-cards > li:nth-child(2):last-child { border-bottom: 0 }
+  .sol .hw--grid .x4e-frame { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair) }
+  .sol .hw--grid .x4e-head { border-right: 0 }
+  .sol .hw--grid .hw-grid-col:not(:last-child) { border-bottom: 0 }
+  .sol .hw--grid .hw-grid-col:last-child .hw-grid-head,
+  .sol .hw--grid .hw-grid-col:last-child .hw-cards > li { border-right: 0 }
 }
 /* the footer on these pages: no sparkle on Ask your AI, and the ghost wordmark
    and bloom turned down so the links carry it */
-.sol-v2 .foot-askai-btn-icon { display: none }
-.sol-v2 .footer-new::before { opacity: .45 }
-.sol-v2 .foot-wordmark > span { font-size: 9vw; filter: opacity(.6) }
+.sol .foot-askai-btn-icon { display: none }
+.sol .footer-new::before { opacity: .45 }
+.sol .foot-wordmark > span { font-size: 9vw; filter: opacity(.6) }
 
-/* ── the solution page's light dress (.sol-v3, the default; ?v=2 is the photo
-   hero with the split rows, ?v=1 the one before it) ── */
-/* hero: on the page's own ground, the title on the left and the lede and
-   buttons on the right, sharing a baseline */
-.sol3-hero { padding-top: clamp(56px, 7vw, 96px) }
-/* the page's subject, so it reads as a badge and sits close on the title
-   (feedback: too far, not visible): a white pill, ink label, accent dot */
-.sol3-hero .sol-eyebrow {
-  display: inline-flex; align-items: center; gap: .7em; margin: 0; padding: 8px 16px 8px 13px;
-  border-radius: 999px; background: rgba(255, 255, 255, .86); border: 1px solid rgba(53, 80, 200, .22);
-  box-shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 8px 20px -12px rgba(53, 80, 200, .35);
-  font-size: 12.5px; font-weight: 500; line-height: 1.2; color: var(--ink);
+/* hero: the fluted glass runs rail to rail under the navbar, the title on the
+   left and the lede and buttons on the right; the strategies sit on their own
+   strip under it. The first screen holds the hero, the strip and the use cases
+   title band: --sol-peek is the height that band needs (its padding and one
+   line of its title), and the hero takes what is left */
+.sol .sol-hero {
+  --sol-peek: calc(clamp(60px, 8vh, 84px) + clamp(54px, 7vh, 76px) + clamp(28px, 2.8vw, 51px) * 1.08 + 4px);
+  display: flex; flex-direction: column; padding: 0;
+  min-height: calc(100vh - var(--navbar-height) - var(--sol-peek));
+  min-height: calc(100svh - var(--navbar-height) - var(--sol-peek));
 }
-.sol3-hero .sol-eyebrow::before {
-  content: ''; flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 .3em rgba(53, 80, 200, .16);
+/* the hero's height comes from the fold, so its padding is a floor that only
+   short screens reach */
+.sol .sol-hero-in {
+  position: relative; overflow: hidden; border: 0; border-radius: 0; background: #EFF0F2;
+  flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center;
+  padding: 48px var(--wrap-pad);
 }
-.sol3-hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px }
-.sol3-hero-head { flex: 1.5 1 520px; min-width: 0 }
-.sol3-hero-title {
-  margin: 22px 0 0;
-  font-family: var(--font-display); font-weight: 450; letter-spacing: -.04em;
-  /* sized so the title holds two lines beside the lede on a desktop */
-  font-size: clamp(40px, 4.2vw, 60px); line-height: 1.02; color: var(--ink); text-wrap: balance;
-}
-.sol3-hero-side { flex: 1 1 340px; min-width: 0 }
-.sol3-hero-lead {
-  margin: 0; font-family: var(--font-display); font-weight: 450; letter-spacing: -.02em;
-  font-size: clamp(20px, 1.75vw, 25px); line-height: 1.3; color: var(--ink);
-}
-.sol3-hero-body { margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: var(--secondary) }
-.sol3-ctas { --hero-scale: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
-.sol3-ctas .hero-s2-cta { margin: 0; padding: 12px 24px; font-size: 16px; border-radius: 11px }
-/* the strategies as a plain row between two hairlines */
-.sol3-strats {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px;
-  margin-top: clamp(32px, 4vw, 48px); padding: 20px 0;
-  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
-}
-.sol3-strats-lead {
-  font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--ls-mono);
-  text-transform: uppercase; color: var(--secondary);
-}
-.sol3-strats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none }
-/* the names as pills, as on the shipped page */
-.sol3-strats li {
-  padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .72); border: 1px solid var(--hair);
-  font-size: 14px; line-height: 1.3; font-weight: 450; color: var(--ink);
-}
-.sol3-strats { align-items: center }
-.sol3-hero--wave .sol3-hero-in {
-  border: 1px solid var(--hair); border-radius: 10px; overflow: hidden;
-  padding: clamp(24px, 4.5vw, 64px) clamp(24px, 3.4vw, 56px);
-}
-/* a touch smaller inside the panel, so the title still holds two lines on a desktop */
-@media (min-width: 561px) { .sol3-hero--wave .sol3-hero-title { font-size: clamp(38px, 3.9vw, 58px) } }
-.sol3-hero--wave .sol3-hero-body { color: rgba(17, 24, 39, .82) }
-.sol3-hero--wave .sol3-strats { border: 0; padding: 0; justify-content: flex-start; margin-top: clamp(36px, 5vw, 64px) }
-.sol3-hero--wave .sol3-strats-lead { color: rgba(17, 24, 39, .7) }
-/* use cases: a centred head, then the cards two across */
-.sol3-cases { padding-top: clamp(72px, 9vw, 120px); padding-bottom: clamp(72px, 9vw, 120px) }
-/* the rows frame sits straight on the section rule (feedback: remove this
-   space); the rule is its top edge, so the frame drops its own */
-.sol3-cases:has(> .sol3-rows) { padding-top: 0 }
-.sol3-cases > .sol3-rows { border-top: 0 }
-@media (max-width: 560px) {
-  .sol3-hero-title { font-size: clamp(34px, 10vw, 44px) }
-  .sol3-ctas .hero-s2-cta { flex: 1 1 100%; justify-content: center }
-}
-/* the hero panel on fluted glass drawn live (FlutedGlass) in place of the wave
-   image: the canvas fills the panel behind the copy, and the same pale wash
-   from the left keeps the copy readable. ?hero=wave puts the image back */
-.sol3-hero--glass .sol3-hero-in { position: relative; background: #EFF0F2 }
-.sol3-hero--glass .sol3-hero-in > .fluted-glass { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s cubic-bezier(.32, .72, 0, 1) }
-.sol3-hero--glass .sol3-hero-in > .fluted-glass.on { opacity: 1 }
-.sol3-hero--glass .sol3-hero-in > :not(.fluted-glass) { position: relative; z-index: 2 }
-/* on a phone the glass keeps the desktop panel's proportions and scales down
-   (feedback: adapt the height, don't wash it out): a band along the foot of the
-   panel, its top edge faded into the ground */
+.sol .sol-hero-in > .fluted-glass { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s cubic-bezier(.32, .72, 0, 1) }
+.sol .sol-hero-in > .fluted-glass.on { opacity: 1 }
+.sol .sol-hero-in > :not(.fluted-glass) { position: relative; z-index: 2 }
+/* on a phone the glass keeps the desktop proportions and scales down: a band
+   along the foot of the hero, its top edge faded into the ground */
 @media (max-width: 640px) {
-  .sol3-hero--glass .sol3-hero-in > .fluted-glass {
+  .sol .sol-hero-in > .fluted-glass {
     inset: auto 0 0 0; height: auto; aspect-ratio: 1278 / 493;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
     mask-image: linear-gradient(to bottom, transparent, #000 40%);
   }
 }
-/* the glass as the hero's whole ground (.sol3-hero--bg, the default): no box,
-   the canvas runs rail to rail from the navbar down, and the strategies sit
-   on their own strip under it. ?hero=panel is the boxed panel */
-.sol3-hero.sol3-hero--bg { padding: 0 }
-.sol3-hero--bg .sol3-hero-in {
-  border: 0; border-radius: 0;
-  padding: clamp(72px, 9vw, 128px) var(--wrap-pad) clamp(64px, 8vw, 112px);
+/* the page's subject as a badge sitting close on the title: a white pill, ink
+   label, accent dot */
+.sol-hero .sol-eyebrow {
+  display: inline-flex; align-items: center; gap: .7em; margin: 0; padding: 8px 16px 8px 13px;
+  border-radius: 999px; background: rgba(255, 255, 255, .86); border: 1px solid rgba(53, 80, 200, .22);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 8px 20px -12px rgba(53, 80, 200, .35);
+  font-size: 12.5px; font-weight: 500; line-height: 1.2; color: var(--ink);
 }
-.sol3-hero--bg.sol3-hero--wave > .sol3-strats {
-  margin-top: 0; padding: 20px var(--wrap-pad); justify-content: space-between;
-  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+.sol-hero .sol-eyebrow::before {
+  content: ''; flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 .3em rgba(53, 80, 200, .16);
+}
+.sol-hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px }
+.sol-hero-head { flex: 1.5 1 520px; min-width: 0 }
+.sol-hero-title {
+  margin: 22px 0 0;
+  font-family: var(--font-display); font-weight: 450; letter-spacing: -.04em;
+  /* sized so the title holds two lines beside the lede on a desktop */
+  font-size: clamp(38px, 3.9vw, 58px); line-height: 1.02; color: var(--ink); text-wrap: balance;
+}
+.sol-hero-side { flex: 1 1 340px; min-width: 0 }
+.sol-hero-body { margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: rgba(17, 24, 39, .82) }
+.sol-ctas { --hero-scale: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
+.sol-ctas .hero-s2-cta { margin: 0; padding: 12px 24px; font-size: 16px; border-radius: 11px }
+/* the strip's bottom edge is the section rule under it */
+.sol-strats {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px;
+  margin-top: 0; padding: 20px var(--wrap-pad);
+  border-top: 1px solid var(--hair); border-bottom: 0;
+}
+.sol-strats-lead {
+  font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--ls-mono);
+  text-transform: uppercase; color: rgba(17, 24, 39, .7);
+}
+.sol-strats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none }
+.sol-strats li {
+  padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .72); border: 1px solid var(--hair);
+  font-size: 14px; line-height: 1.3; font-weight: 450; color: var(--ink);
 }
 /* out to the rails, which stand 10px outside the wrap */
 @media (min-width: 900px) {
-  .sol3-hero--bg .sol3-hero-in, .sol3-hero--bg.sol3-hero--wave > .sol3-strats {
+  .sol .sol-hero-in, .sol-strats {
     margin-left: calc(-1 * var(--rail-gap, 10px)); margin-right: calc(-1 * var(--rail-gap, 10px));
     padding-left: calc(var(--wrap-pad) + var(--rail-gap, 10px)); padding-right: calc(var(--wrap-pad) + var(--rail-gap, 10px));
   }
 }
-/* the default (?fold=off drops it): the first screen under the sticky navbar
-   holds the glass, the strategies strip and the use cases title band
-   (feedback: want this and above visible in the hero). --sol3-peek is the
-   height the title band needs below the hero: the band's own padding and one
-   line of its title (the use cases' top padding is gone). The glass takes what is left,
-   with the copy centred in it */
-.sol3-hero.sol3-hero--fold {
-  --sol3-peek: calc(clamp(60px, 8vh, 84px) + clamp(54px, 7vh, 76px) + clamp(28px, 2.8vw, 51px) * 1.08 + 4px);
-  display: flex; flex-direction: column;
-  min-height: calc(100vh - var(--navbar-height) - var(--sol3-peek));
-  min-height: calc(100svh - var(--navbar-height) - var(--sol3-peek));
+/* the rows frame sits straight on the section rule, which is its top edge */
+.sol-cases { padding-top: 0; padding-bottom: clamp(72px, 9vw, 120px) }
+.sol-cases > .sol-rows { border-top: 0 }
+@media (max-width: 560px) {
+  .sol-hero-title { font-size: clamp(34px, 10vw, 44px) }
+  .sol-ctas .hero-s2-cta { flex: 1 1 100%; justify-content: center }
 }
-.sol3-hero--fold .sol3-hero-in { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center }
-/* the fold sets the glass's height, so its own padding drops to a floor that
-   only short screens reach */
-.sol3-hero.sol3-hero--fold .sol3-hero-in { padding-top: 48px; padding-bottom: 48px }
-/* with the page's lines the section rule closes the strip */
-.sol-lines .sol3-hero--bg.sol3-hero--wave > .sol3-strats { border-bottom: 0 }
 

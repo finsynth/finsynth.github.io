@@ -1214,8 +1214,8 @@ function LightTop({ sol }) {
      and the use cases title band (feedback: want this and above visible in
      the hero) */
   const strats = sol.strategies && (
-    <div className="sol3-strats">
-      <span className="sol3-strats-lead">{sol.strategiesLead}</span>
+    <div className="sol-strats">
+      <span className="sol-strats-lead">{sol.strategiesLead}</span>
       <ul>
         {sol.strategies.map((name) => (
           <li key={name}>{name}</li>
@@ -1225,20 +1225,20 @@ function LightTop({ sol }) {
   )
   return (
     <>
-      <header className="sol3-hero wrap sol3-hero--wave sol3-hero--glass sol3-hero--bg sol3-hero--fold">
-        <div className="sol3-hero-in">
+      <header className="sol-hero wrap">
+        <div className="sol-hero-in">
           <FlutedGlass />
-          <div className="sol3-hero-row">
+          <div className="sol-hero-row">
             {/* the badge rides in the title's column, so it stays on the title
                 however tall the lede beside it runs */}
-            <div className="sol3-hero-head">
+            <div className="sol-hero-head">
               <p className="sol-eyebrow">FinSynth for {sol.name}</p>
-              <h1 className="sol3-hero-title">{sol.title}</h1>
+              <h1 className="sol-hero-title">{sol.title}</h1>
             </div>
-            <div className="sol3-hero-side">
-              <p className="sol3-hero-body">{sol.lede}</p>
+            <div className="sol-hero-side">
+              <p className="sol-hero-body">{sol.lede}</p>
               {/* the shipped page's pair: Talk to Us solid, Try for free outlined */}
-              <div className="sol3-ctas">
+              <div className="sol-ctas">
                 <a
                   className="hero-s2-cta"
                   href={BOOK_URL}
@@ -1281,8 +1281,8 @@ function LightTop({ sol }) {
           each rail */}
       <SectionRule />
 
-      <section className="wrap sol3-cases" id="use-cases">
-        <div className="x4e-frame sol-works sol3-rows" ref={worksRef}>
+      <section className="wrap sol-cases" id="use-cases">
+        <div className="x4e-frame sol-works sol-rows" ref={worksRef}>
           {sol.useCasesHead && <FrameHead title={sol.useCasesHead.title} />}
           {sol.workflows.map((w, i) => (
             <Workflow key={w.key} w={w} flip={i % 2 === 0} />
@@ -1304,7 +1304,7 @@ export default function Solution({ slug }) {
   if (!sol) return null
 
   return (
-    <div className="mainContainer sol-v2 sol-v3 sol-lines">
+    <div className="mainContainer sol">
       <div className="page-rails" aria-hidden="true">
         <span className="rail rail-left" />
         <span className="rail rail-right" />
