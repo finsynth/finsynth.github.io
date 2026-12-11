@@ -4714,9 +4714,8 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .sol .hw--grid .hw-grid-col:last-child .hw-grid-head,
   .sol .hw--grid .hw-grid-col:last-child .hw-cards > li { border-right: 0 }
 }
-/* the footer on these pages: no sparkle on Ask your AI, and the ghost wordmark
-   and bloom turned down so the links carry it */
-.sol .foot-askai-btn-icon { display: none }
+/* the footer on these pages: the ghost wordmark and bloom turned down so the
+   links carry it */
 .sol .footer-new::before { opacity: .45 }
 .sol .foot-wordmark > span { font-size: 9vw; filter: opacity(.6) }
 
