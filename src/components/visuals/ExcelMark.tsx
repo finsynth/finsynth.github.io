@@ -1,8 +1,8 @@
 /* The Excel mark, drawn inline in Excel's greens since the repo has no Office
-   logo asset. Sized by the caller's class. */
-export default function ExcelMark({ className }: { className?: string }) {
+   logo asset. Sized by the parent's CSS (.x4e-head-cta svg). */
+export default function ExcelMark() {
   return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <path fill="#33C481" d="M10 2h18a2 2 0 0 1 2 2v5H10z" />
       <path fill="#21A366" d="M10 9h20v7H10z" />
       <path fill="#107C41" d="M10 16h20v7H10z" />
