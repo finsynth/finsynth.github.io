@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-/* The Fluted Glass Lab animation, ported as it stands (feedback: use this
-   animation, with these dial values, for the hero's ground): a blurred blue
-   ribbon, coloured from testi-glass-bg.webp, sweeping and turning behind fixed
-   reeded-glass ribs. The shader is the lab's own, unchanged; only the wrapper
-   is new.
+/* A blurred blue ribbon, coloured from testi-glass-bg.webp, sweeping and
+   turning behind fixed reeded-glass ribs.
 
    flutes      ribs across the width
    refraction  how wide a slice each rib squeezes in
@@ -22,9 +19,9 @@ import { useEffect, useRef } from 'react'
    blue        how deep the navy core gets
    white       clears the faint blue wash to clean ground
    lighten     behind the copy the ribbon keeps full opacity but uses lighter
-               blues, 1 = fully light palette, 0 = normal navy (feedback: the
-               navy core merged with the text as it swept left). The copy's
-               right edge is measured from the page, so it follows any width.
+               blues so the navy core never sits under the text, 1 = fully
+               light palette, 0 = normal navy. The copy's right edge is
+               measured from the page, so it follows any width.
    fade        how quickly (share of width) full colour returns past the copy */
 export const FLUTED_HERO = {
   flutes: 110,
@@ -45,7 +42,6 @@ export const FLUTED_HERO = {
   fade: 0.12,
 }
 
-/* setting → uniform */
 const UNIFORMS = {
   flutes: 'uFlutes',
   refraction: 'uRefract',

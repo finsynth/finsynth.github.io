@@ -135,7 +135,7 @@ function useWire(ref, t, chipSel) {
       const a = chip.getBoundingClientRect()
       const d = card.getBoundingClientRect()
       const b = mark.getClientRects()[0] || mark.getBoundingClientRect()
-      /* a card that sits under the chip (the larger card on the glass) takes
+      /* a card that sits under the chip takes
          the wire on its top edge, just right of the chip, so the line drops
          down the panel's margin and not across the chips below; a card
          beside the chip takes it on its left edge, level with the lit line */
@@ -789,7 +789,6 @@ function ModelBuildVisual() {
         </div>
         <div className="sol-panel-in">
           <div className="sol-pane-body">
-            {/* the agent's running line, which its result replaces once the build is done */}
             <p className="sol-pane-say" key={done ? 'done' : 'run'}>
               {done
                 ? 'History ties out across the three years. The forecast columns are yours'
@@ -834,8 +833,8 @@ const COMPS_PEERS = COMPS.filter((p) => !p.self && !p.fx)
 
 function CompsVisual() {
   const ref = useRef(null)
-  /* a quicker fill (feedback: the result can come sooner); the hold stretches
-     so the motion still plays once per scene rather than looping inside it */
+  /* the hold stretches so the motion plays once per scene rather than looping
+     inside it */
   const TICK = 340
   const HOLD = Math.max(8, Math.ceil(SCENE_MS / TICK) + 1 - COMPS_PEERS.length * 2)
   const t = useTicks(COMPS_PEERS.length * 2 + HOLD, TICK, ref)
@@ -1173,11 +1172,6 @@ function FrameHead({ title }) {
   )
 }
 
-/* a use case row: its name as the title, then one paragraph of the scenes'
-   copy (the outcome no longer leads it; it stays in the data unused). The
-   stage runs through
-   the use case's scenes on its own clock; the copy no longer lights sentence
-   by sentence and the row number is gone from the eyebrow line */
 function Workflow({ w, flip }) {
   const cycled = useRef(false)
   const ref = useReveal({ threshold: 0.12 })
@@ -1206,13 +1200,7 @@ function Workflow({ w, flip }) {
 }
 
 function LightTop({ sol }) {
-  /* the use cases as split rows that alternate sides, the first with its
-     animation on the left (feedback: right and left format), on the building
-     blue ground */
   const worksRef = useReveal({ threshold: 0.05 })
-  /* the first screen under the navbar holds the glass, the strategies strip
-     and the use cases title band (feedback: want this and above visible in
-     the hero) */
   const strats = sol.strategies && (
     <div className="sol-strats">
       <span className="sol-strats-lead">{sol.strategiesLead}</span>
@@ -1237,7 +1225,6 @@ function LightTop({ sol }) {
             </div>
             <div className="sol-hero-side">
               <p className="sol-hero-body">{sol.lede}</p>
-              {/* the shipped page's pair: Talk to Us solid, Try for free outlined */}
               <div className="sol-ctas">
                 <a
                   className="hero-s2-cta"
@@ -1277,8 +1264,6 @@ function LightTop({ sol }) {
         {strats}
       </header>
 
-      {/* the landing page's section break: a full-width rule with a node on
-          each rail */}
       <SectionRule />
 
       <section className="wrap sol-cases" id="use-cases">

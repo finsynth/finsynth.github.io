@@ -2842,8 +2842,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   padding: clamp(38px, 5vh, 54px) var(--x4e-pad-x) clamp(34px, 4.5vh, 48px);
 }
 .x4e-head-copy { min-width: 0; text-align: left }
-/* the install button at the head's right: the outlined secondary, with the
-   Excel mark leading its label */
 .x4e-head-cta {
   flex: none; display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 20px; border-radius: 11px; background: #fff; border: 1px solid rgba(14, 26, 46, .22);
@@ -4300,11 +4298,10 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .sol-how .x4e-head, .sol-works .x4e-head {
   padding: clamp(60px, 8vh, 84px) var(--x4e-pad-x) clamp(54px, 7vh, 76px);
 }
-/* the use cases title runs on one line (feedback): the longest of the five,
-   "Where FinSynth fits into asset management research", wrapped at the
-   homepage recipe's 52px, so these heads size with the frame instead, 2.8vw
-   of the viewport, which holds that title on one line from 1024px up and
-   caps just under the homepage size on wide screens */
+/* one line for the longest use cases title ("Where FinSynth fits into asset
+   management research"): it wraps at the homepage's 52px, while 2.8vw holds
+   it on one line from 1024px up. --sol-peek reads this size and the padding
+   above */
 .sol-how .x4e-head h2, .sol-works .x4e-head h2 { font-size: clamp(28px, 2.8vw, 51px) }
 .sol-works .x4e-head { border-bottom: 1px solid var(--hair) }
 @media (max-width: 900px) {
@@ -4701,7 +4698,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .hw-head { flex-direction: column; align-items: flex-start }
 }
 /* ── solution pages (.sol on the page wrapper) ── */
-/* the how it works title centred in its band */
 .sol .sol-how .x4e-head { justify-content: center; align-items: center }
 .sol .sol-how .x4e-head-copy { text-align: center }
 /* one accent heading: the use cases keep the blue last word, the rest are ink */
@@ -4727,8 +4723,8 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 /* hero: the fluted glass runs rail to rail under the navbar, the title on the
    left and the lede and buttons on the right; the strategies sit on their own
    strip under it. The first screen holds the hero, the strip and the use cases
-   title band: --sol-peek is the height that band needs (its padding and one
-   line of its title), and the hero takes what is left */
+   title band: --sol-peek is the height that band needs (the .sol-works
+   .x4e-head padding and one line of its h2), and the hero takes what is left */
 .sol .sol-hero {
   --sol-peek: calc(clamp(60px, 8vh, 84px) + clamp(54px, 7vh, 76px) + clamp(28px, 2.8vw, 51px) * 1.08 + 4px);
   display: flex; flex-direction: column; padding: 0;
@@ -4754,8 +4750,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
     mask-image: linear-gradient(to bottom, transparent, #000 40%);
   }
 }
-/* the page's subject as a badge sitting close on the title: a white pill, ink
-   label, accent dot */
 .sol-hero .sol-eyebrow {
   display: inline-flex; align-items: center; gap: .7em; margin: 0; padding: 8px 16px 8px 13px;
   border-radius: 999px; background: rgba(255, 255, 255, .86); border: 1px solid rgba(53, 80, 200, .22);
