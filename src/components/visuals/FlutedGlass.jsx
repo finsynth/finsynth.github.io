@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/* A blurred blue ribbon, coloured from testi-glass-bg.webp, sweeping and
-   turning behind fixed reeded-glass ribs.
+/* A blurred blue ribbon sweeping and turning behind fixed reeded-glass ribs.
 
    flutes      ribs across the width
    refraction  how wide a slice each rib squeezes in
@@ -23,7 +22,7 @@ import { useEffect, useRef } from 'react'
                light palette, 0 = normal navy. The copy's right edge is
                measured from the page, so it follows any width.
    fade        how quickly (share of width) full colour returns past the copy */
-export const FLUTED_HERO = {
+const SETTINGS = {
   flutes: 110,
   refraction: 0.5,
   warp: 0.12,
@@ -71,7 +70,6 @@ void main() {
 const FRAG = `
 precision highp float;
 varying vec2 vUv;
-uniform sampler2D uTex;
 uniform float uTime;
 uniform float uAspect;
 uniform float uFlutes;
@@ -92,6 +90,9 @@ uniform float uFade;
 uniform float uCopyEdge;
 
 const vec3 BG = vec3(0.937, 0.941, 0.949);
+// The blue of testi-glass-bg.webp: rgb(48, 88, 194), what the image read as
+// once scaled to 128x256 and sampled at (0.5, 0.3).
+const vec3 ASSET = vec3(0.1882, 0.3451, 0.7608);
 
 // Liquid flow: each pass bends the coordinates it was handed, so the cloth
 // folds and breathes instead of moving as a rigid shape.
@@ -154,7 +155,7 @@ float glow(vec2 uv) {
 
 // Colour ramp: background → pale blue → the asset's blue → navy.
 vec3 ramp(float i) {
-  vec3 asset = texture2D(uTex, vec2(0.5, 0.3)).rgb;
+  vec3 asset = ASSET;
   vec3 pale = vec3(0.70, 0.81, 0.94);
   vec3 mid = mix(vec3(0.20, 0.52, 0.88), asset, 0.45);
   vec3 navy = mix(asset * 0.55, vec3(0.02, 0.07, 0.22), 0.4 + 0.6 * uBlue);
@@ -225,11 +226,7 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`
 
-export default function FlutedGlass({
-  settings = FLUTED_HERO,
-  src = '/assets/img/testi-glass-bg.webp',
-  className = '',
-}) {
+export default function FlutedGlass() {
   const ref = useRef(null)
   useEffect(() => {
     const canvas = ref.current
@@ -267,17 +264,14 @@ export default function FlutedGlass({
     gl.enableVertexAttribArray(loc)
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     const u = (n) => gl.getUniformLocation(prog, n)
-    Object.entries(UNIFORMS).forEach(([k, n]) => gl.uniform1f(u(n), settings[k]))
-    gl.uniform1i(u('uTex'), 0)
+    Object.entries(UNIFORMS).forEach(([k, n]) => gl.uniform1f(u(n), SETTINGS[k]))
     const uTime = u('uTime')
     const uAspect = u('uAspect')
     const uCopyEdge = u('uCopyEdge')
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    let ready = false
     let visible = false
-    let gone = false
     /* time is accumulated, so the drift never jumps after a pause */
     let sim = 0
     let last = 0
@@ -288,7 +282,7 @@ export default function FlutedGlass({
     const loop = (now) => {
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0
       last = now
-      sim += dt * settings.speed
+      sim += dt * SETTINGS.speed
       draw()
       raf = requestAnimationFrame(loop)
     }
@@ -298,7 +292,7 @@ export default function FlutedGlass({
     }
     const start = () => {
       stop()
-      if (ready && visible && !still) raf = requestAnimationFrame(loop)
+      if (visible && !still) raf = requestAnimationFrame(loop)
     }
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -325,42 +319,10 @@ export default function FlutedGlass({
         }
       }
       gl.uniform1f(uCopyEdge, box.width && right > box.left ? (right - box.left) / box.width : -1)
-      if (ready) draw()
+      draw()
     }
-
-    /* the ribbon takes its blue from the asset, downscaled so the asset's own
-       baked column lines melt into a soft field */
-    const img = new Image()
-    img.decoding = 'async'
-    img.onload = () => {
-      if (gone) return
-      const mid = document.createElement('canvas')
-      mid.width = 512
-      mid.height = 256
-      const mctx = mid.getContext('2d')
-      mctx.imageSmoothingQuality = 'high'
-      mctx.drawImage(img, 0, 0, mid.width, mid.height)
-      const off = document.createElement('canvas')
-      off.width = 128
-      off.height = 256
-      const ctx = off.getContext('2d')
-      ctx.imageSmoothingEnabled = true
-      ctx.imageSmoothingQuality = 'high'
-      ctx.drawImage(mid, 0, 0, off.width, off.height)
-      gl.activeTexture(gl.TEXTURE0)
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-      ready = true
-      size()
-      canvas.classList.add('on')
-      start()
-    }
-    img.onerror = hide
-    img.src = src
+    size()
+    canvas.classList.add('on')
 
     const ro = new ResizeObserver(size)
     ro.observe(canvas)
@@ -376,11 +338,10 @@ export default function FlutedGlass({
     )
     io.observe(canvas)
     return () => {
-      gone = true
       ro.disconnect()
       io.disconnect()
       stop()
     }
-  }, [settings, src])
-  return <canvas ref={ref} className={`fluted-glass ${className}`} aria-hidden="true" />
+  }, [])
+  return <canvas ref={ref} className="fluted-glass" aria-hidden="true" />
 }
