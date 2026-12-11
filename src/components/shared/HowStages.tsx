@@ -8,7 +8,6 @@ interface HowStep {
 }
 
 interface How {
-  eyebrow?: string
   titleNode?: ReactNode
   intro?: string
   steps?: HowStep[]
@@ -120,7 +119,6 @@ function Head({ how }: { how: How }) {
   return (
     <div className="x4e-head hw-head x4e-reveal">
       <div className="x4e-head-copy">
-        <p className="sol-eyebrow">{how.eyebrow || 'How your team works with FinSynth'}</p>
         <h2>{how.titleNode}</h2>
       </div>
       {how.intro && <p className="hw-intro">{how.intro}</p>}

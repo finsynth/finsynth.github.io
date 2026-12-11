@@ -630,8 +630,7 @@ img, video, svg, picture {
 .hiw-eyebrow,
 .secx-eyebrow,
 .plans-eyebrow,
-.faq-eyebrow,
-.hw-head .sol-eyebrow { display: none !important; }
+.faq-eyebrow { display: none !important; }
 
 /* ════════ FOOTER (new style) ════════ */
 .footer-new {
