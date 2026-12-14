@@ -67,7 +67,7 @@ const VB_H = 610
 
 /**
  * @param {{ reach?: number, core?: number, idle?: boolean, idleLevel?: number,
- *   asBackground?: boolean, pointerTargetRef?: import('react').RefObject<HTMLElement> | null }} props
+ *   asBackground?: boolean, pointerTargetRef?: import('react').RefObject<HTMLElement | null> | null }} props
  */
 function GridReveal({
   reach = 520, // spotlight radius (viewBox units) where fill reaches zero
