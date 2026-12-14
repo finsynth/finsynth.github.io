@@ -37,7 +37,7 @@ export default function Faq({
   const innerRefs = useRef<(HTMLDivElement | null)[]>([])
   const [rail, setRail] = useState({ top: 0, height: 0, on: false })
   const [copied, setCopied] = useState(false)
-  const copyTimer = useRef<ReturnType<typeof setTimeout>>()
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const CONTACT_EMAIL = EMAILS.support
   const copyEmail = () => {
