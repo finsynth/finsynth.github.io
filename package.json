@@ -16,9 +16,9 @@
   "dependencies": {
     "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.7",
-    "@clerk/react": "6.20.1",
+    "@clerk/react": "6.22.1",
     "astro": "7.4.14",
-    "lucide-react": "1.88.0",
+    "lucide-react": "1.91.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -27,7 +27,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "agentation": "3.1.2",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3"
   }
