@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import ExcelMark from '@/components/visuals/ExcelMark'
 import { ADDIN_URL, APP_HREF } from '@/components/layout/AskParts'
-import { DEMO_TASKS, type DemoFile, type DemoTask } from '@/data/productDemo'
+import { DEMO_TASKS, type DemoFile, type DemoTask, type Surface } from '@/data/productDemo'
 import useFilm from '@/hooks/useFilm'
 import useReveal from '@/hooks/useReveal'
 
@@ -39,7 +40,13 @@ const STEPS = [
   },
 ]
 
+const SURFACES: { id: Surface; label: string }[] = [
+  { id: 'excel', label: 'Excel add-in' },
+  { id: 'web', label: 'Web app' },
+]
+
 const ICONS = {
+  web: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M3 9h18M6.5 6.5h.01M9.5 6.5h.01',
   plus: 'M12 5v14M5 12h14',
   send: 'M12 19V5M6 11l6-6 6 6',
   doc: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M9 7h6M9 11h6M9 15h4',
@@ -177,11 +184,15 @@ function SourcePanel({ task, at }: { task: DemoTask; at: number }) {
   )
 }
 
+// which figure is being checked, once the film gets to the sources
+const citedRow = (task: DemoTask, beat: Beat) =>
+  Math.min(Math.max(ORDER.indexOf(beat) - ORDER.indexOf('cite1'), 0), task.results.rows.length - 1)
+
 /** The running chat: the answer, then the source behind each figure. */
 function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
   const citing = reached(beat, 'cite1')
   const { head, rows, citedCol } = task.results
-  const at = Math.min(Math.max(ORDER.indexOf(beat) - ORDER.indexOf('cite1'), 0), rows.length - 1)
+  const at = citedRow(task, beat)
 
   return (
     <>
@@ -239,7 +250,110 @@ function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
   )
 }
 
-/** The FinSynth chat playing on a loop, with the three steps it goes through underneath. */
+const SHEET_ROWS = 15
+const SHEET_COLS = ['A', 'B', 'C', 'D', 'E']
+
+/** The workbook the add-in is open in: the answer lands in its cells, and each cited cell is checked in turn. */
+function Sheet({ task, beat }: { task: DemoTask; beat: Beat }) {
+  const { head, rows, citedCol } = task.results
+  const filled = reached(beat, 'answer')
+  const citing = reached(beat, 'cite1')
+  const at = citedRow(task, beat)
+  // the table starts on row 2, labels in column A
+  const cell = (row: number, col: number) => {
+    if (row === 2) return head[col]
+    const line = rows[row - 3]
+    return col === 0 ? line?.name : filled ? line?.cells[col - 1] : undefined
+  }
+  return (
+    <div className="fsa-sheet">
+      <div className="fsa-formula">
+        <b>{citing ? `${SHEET_COLS[citedCol + 1]}${at + 3}` : 'A1'}</b>
+        <i>fx</i>
+        <span>{citing && rows[at].cells[citedCol]}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th />
+            {SHEET_COLS.map((c) => (
+              <th key={c}>{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {Array.from({ length: SHEET_ROWS }, (_, i) => i + 1).map((row) => (
+            <tr key={row} className={row === 2 ? 'is-head' : undefined}>
+              <th>{row}</th>
+              {SHEET_COLS.map((c, col) => {
+                const sourced = filled && col === citedCol + 1 && row > 2 && row < 3 + rows.length
+                const on = citing && sourced && row === at + 3
+                return (
+                  <td
+                    key={c}
+                    className={on ? 'is-sourced is-on' : sourced ? 'is-sourced' : undefined}
+                  >
+                    <span
+                      key={String(filled)}
+                      style={{ animationDelay: `${(row - 3) * 0.18 + col * 0.06}s` }}
+                    >
+                      {cell(row, col)}
+                    </span>
+                    {on && <Pointer />}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** The same chat in the add-in's side pane, with the source under the answer. */
+function PaneChat({ task, beat }: { task: DemoTask; beat: Beat }) {
+  return (
+    <div className="fsa-main">
+      <div className="fsa-thread">
+        <p className="fsa-user">{task.ask}</p>
+        <div className="fsa-turn">
+          <p>{task.answer}</p>
+        </div>
+        {reached(beat, 'cite1') && <SourcePanel task={task} at={citedRow(task, beat)} />}
+      </div>
+    </div>
+  )
+}
+
+/** FinSynth as the Excel add-in: a workbook with the chat docked on its right. */
+function InExcel({ task, beat }: { task: DemoTask; beat: Beat }) {
+  const book = task.files.find(({ name }) => name.includes('Model')) ?? task.files[0]
+  return (
+    <div className="fsa fsa--excel" aria-hidden="true">
+      <div className="fsa-title">
+        <ExcelMark />
+        <b>{book.name}</b>
+      </div>
+      <div className="fsa-view">
+        <Sheet task={task} beat={beat} />
+        <div className="fsa-pane">
+          <div className="fsa-pane-head">
+            <LogoMark />
+            <b>FinSynth</b>
+          </div>
+          {reached(beat, 'answer') ? (
+            <PaneChat task={task} beat={beat} />
+          ) : (
+            <NewChat task={task} beat={beat} />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** The FinSynth chat playing on a loop, in Excel or on the web, with the three steps it goes through underneath. */
 export default function ProductSection({ id = 'product' }: { id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
   const { ref, at, seek, paused, setPaused } = useFilm<HTMLDivElement>(
@@ -249,6 +363,9 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
   const pass = Math.floor(at / BEATS.length)
   const [step, beat] = BEATS[at % BEATS.length]
   const task = DEMO_TASKS[pass % DEMO_TASKS.length]
+  // each task has its own place to play, until the visitor picks one
+  const [picked, setPicked] = useState<Surface>()
+  const surface = picked ?? task.surface
   // how much of the current step is over once this beat ends
   const inStep = BEATS.filter(([s]) => s === step)
   const total = inStep.reduce((sum, [, , ms]) => sum + ms, 0)
@@ -292,18 +409,35 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
           </div>
           <div ref={ref}>
             <div className="x4e-stage fiag-stage pst-stage">
-              <div className="fsa" aria-hidden="true">
-                <div className="fsa-rail">
-                  <LogoMark />
-                </div>
-                <div className="fsa-view" key={`${pass}-${step === 0 ? 'new' : 'chat'}`}>
-                  {step === 0 ? (
-                    <NewChat task={task} beat={beat} />
-                  ) : (
-                    <Chat task={task} beat={beat} />
-                  )}
-                </div>
+              <div className="pst-switch" role="group" aria-label="Where FinSynth runs">
+                {SURFACES.map(({ id: where, label }) => (
+                  <button
+                    key={where}
+                    type="button"
+                    aria-pressed={surface === where}
+                    onClick={() => setPicked(where)}
+                  >
+                    {where === 'excel' ? <ExcelMark /> : <Icon name="web" />}
+                    {label}
+                  </button>
+                ))}
               </div>
+              {surface === 'excel' ? (
+                <InExcel key={pass} task={task} beat={beat} />
+              ) : (
+                <div className="fsa" aria-hidden="true">
+                  <div className="fsa-rail">
+                    <LogoMark />
+                  </div>
+                  <div className="fsa-view" key={`${pass}-${step === 0 ? 'new' : 'chat'}`}>
+                    {step === 0 ? (
+                      <NewChat task={task} beat={beat} />
+                    ) : (
+                      <Chat task={task} beat={beat} />
+                    )}
+                  </div>
+                </div>
+              )}
               <button
                 type="button"
                 className="pst-toggle"

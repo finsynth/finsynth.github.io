@@ -4821,8 +4821,14 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .prt-pin-screen .prt-visual { height: auto; padding: 0; font-size: 2.9cqw }
 .prt-pin-screen .prt-visual > * { width: 74cqw; height: 41cqw }
 
+/* the lanes with HowStages' numbered heads and icon cards under them, on shared rows */
+.prt-stages .hw-cards > li:last-child { border-bottom: 0 }
 @media (min-width: 901px) {
   .prt-rows > li:nth-child(even) .prt-copy { order: 2 }
+  .prt-stages--grid { grid-template-rows: auto auto 1fr 1fr }
+  .prt-stages--grid > li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid }
+  .prt-set { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid }
+  .prt-stages--grid > li + li .prt-set { border-left: 1px solid var(--hair) }
 }
 @media (max-width: 900px) {
   .prt-pin { display: block }
@@ -4835,18 +4841,20 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .prt-rows .prt-copy, .prt-pin .prt-copy { order: 0; padding: 32px var(--x4e-pad-x) }
   .prt-rows .prt-visual { height: auto; padding: 28px; font-size: 14px }
   .prt-rows .prt-visual > * { width: 100%; height: 176px }
+  .prt-set { order: -1; border: 0 }
 }
 @media (max-width: 560px) {
   .prt-rows > li, .prt-pin-steps > li { grid-template-columns: minmax(0, 1fr) }
   .prt-rows .prt-visual { padding: 32px 24px }
+  .prt-set { order: 0 }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .prt-draw .prt-beams { clip-path: inset(0 calc(100% - var(--drawn, 0) * 100%) 0 0) }
-  .prt-draw .prt-visual > *, .prt-draw .prt-copy, .prt-rows .prt-copy, .prt-rows .prt-visual > * { opacity: 0 }
-  .prt-draw .is-in .prt-visual > *, .prt-draw .is-in .prt-copy, .prt-draw .prt-copy.is-in,
+  .prt-draw .prt-visual > *, .prt-draw .hw-grid-head > *, .prt-draw .hw-card > *, .prt-rows .prt-copy, .prt-rows .prt-visual > * { opacity: 0 }
+  .prt-draw .is-in .prt-visual > *, .prt-draw .is-in .hw-grid-head > *, .prt-draw .hw-card.is-in > *,
   .prt-rows .is-in .prt-copy, .prt-rows .is-in .prt-visual > * { animation: sectionRise .7s cubic-bezier(.32, .72, 0, 1) var(--d, 0s) both }
-  .prt-draw .is-in .prt-copy, .prt-rows .is-in .prt-visual > * { --d: .14s }
+  .prt-draw .is-in .hw-grid-head > *, .prt-rows .is-in .prt-visual > * { --d: .14s }
   /* then what is on the card, line by line */
   :is(.prt-draw, .prt-rows, .prt-pin-screen) .is-in .prt-visual > * > * { animation: sectionRise .55s cubic-bezier(.32, .72, 0, 1) .3s both }
   :is(.prt-draw, .prt-rows, .prt-pin-screen) .is-in .prt-visual > * > :nth-child(2) { animation-delay: .5s }
@@ -4871,14 +4879,21 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .pst-tabs b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.01em }
 .pst-tabs span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--body-gray) }
 /* everything on the stage is sized in em off its width, so the scenes scale as one picture */
-.pst-stage { display: block; container-type: inline-size; min-height: 0; aspect-ratio: 1200 / 650 }
+.pst-stage { display: block; container-type: inline-size; min-height: 0; aspect-ratio: 1200 / 700 }
 @keyframes pst-in { from { opacity: 0; transform: translateY(8px) } }
 .pst-toggle { position: absolute; left: 12px; bottom: 5px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .25); color: #fff; cursor: pointer; transition: background .2s }
 .pst-toggle:hover { background: rgba(255, 255, 255, .4) }
 .pst-toggle svg { width: 14px; height: 14px }
 
+/* where it runs: the same chat as the Excel add-in or the web app */
+.pst-switch { position: absolute; z-index: 1; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(16, 34, 110, .38) }
+.pst-switch button { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font-family: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; color: #fff; cursor: pointer; transition: background .2s, color .2s }
+.pst-switch button:hover { background: rgba(255, 255, 255, .14) }
+.pst-switch button[aria-pressed='true'] { background: #fff; color: var(--ink) }
+.pst-switch svg { flex: none; width: 17px; height: 17px }
+
 /* the FinSynth app itself, after the dashboard prototype: rail, sessions, thread, side panel */
-.fsa { position: absolute; inset: 3.4cqw 4cqw 4cqw; display: flex; gap: .7em; padding: .7em; border-radius: 1.2em; background: #F4F6FA; box-shadow: 0 2em 5em -1em rgba(16, 34, 110, .5); font-size: 1.04cqw; line-height: 1.45; color: var(--ink) }
+.fsa { position: absolute; inset: 76px 4cqw 4cqw; display: flex; gap: .7em; padding: .7em; border-radius: 1.2em; background: #F4F6FA; box-shadow: 0 2em 5em -1em rgba(16, 34, 110, .5); font-size: 1.04cqw; line-height: 1.45; color: var(--ink) }
 .fsa svg { flex: none; width: 1.15em; height: 1.15em }
 .fsa p, .fsa h3, .fsa ul, .fsa ol { margin: 0; padding: 0; list-style: none }
 .fsa h3, .fsa b { font-weight: 600 }
@@ -4949,6 +4964,42 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .fsa-panel { flex: 0 0 47%; display: flex; flex-direction: column; animation: pst-in .4s ease-out }
 .fsa-panel h3 { font-size: 1.15em; line-height: 1.3 }
 
+/* the add-in: a workbook window with the chat docked on its right */
+.fsa--excel { flex-direction: column; gap: 0; padding: 0; overflow: hidden; background: #fff; animation: pst-in .45s ease-out }
+.fsa--excel .fsa-view { min-height: 0; gap: 0; animation: none }
+.fsa-title { flex: none; display: flex; align-items: center; justify-content: center; gap: .6em; height: 3.4em; background: #EEF1F0; border-bottom: 1px solid var(--hair-strong) }
+.fsa .fsa-title svg { width: 1.5em; height: 1.5em }
+.fsa-title b { font-weight: 500 }
+.fsa-sheet { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden }
+.fsa-formula { flex: none; display: flex; align-items: center; height: 2.8em; border-bottom: 1px solid var(--hair-strong) }
+.fsa-formula b { width: 4.6em; font-weight: 500; text-align: center }
+.fsa-formula i { padding: 0 .9em; border-left: 1px solid var(--hair-strong); color: var(--secondary) }
+.fsa-sheet table { flex: none; table-layout: fixed }
+.fsa-sheet th, .fsa-sheet td { position: relative; height: 2.75em; padding: 0 .7em; border: solid var(--hair); border-width: 0 1px 1px 0; white-space: nowrap }
+.fsa-sheet tr > th:first-child { width: 2.8em }
+.fsa-sheet thead th:nth-child(2) { width: 30% }
+.fsa .fsa-sheet thead th:nth-child(n) { text-align: center }
+.fsa .fsa-sheet th { padding: 0; background: #F6F8F7; font-weight: 400; text-align: center; color: var(--secondary) }
+.fsa-sheet td:nth-child(2) { text-align: left }
+.fsa-sheet .is-head td { font-weight: 600; background: #F4F6FA }
+.fsa-sheet td > span { animation: pst-in .3s ease-out both }
+.fsa-sheet .is-sourced { color: var(--accent) }
+.fsa-sheet .is-on { background: var(--accent-soft); box-shadow: inset 0 0 0 .15em var(--accent) }
+.fsa-pane { flex: 0 0 40%; min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--hair-strong) }
+.fsa-pane-head { flex: none; display: flex; align-items: center; gap: .6em; height: 2.8em; padding: 0 1.2em; border-bottom: 1px solid var(--hair) }
+.fsa-pane-head svg { color: var(--accent) }
+.fsa-pane .fsa-main { border-radius: 0; box-shadow: none; animation: pst-in .4s ease-out }
+.fsa-pane .fsa-thread { padding: 1.2em }
+.fsa-pane .fsa-panel { flex: none; border: 1px solid var(--hair-strong); box-shadow: none }
+.fsa-pane .fsa-head { height: 3em }
+.fsa-pane .fsa-filing { padding: 1em 1.1em }
+.fsa-pane .fsa-filing table { margin-top: .6em }
+.fsa-pane .fsa-filing th, .fsa-pane .fsa-filing td { padding: .42em .5em }
+.fsa-pane .fsa-filing p { margin-top: .5em; padding: .5em .7em }
+.fsa-pane .fsa-empty h3 { font-size: 1.5em }
+.fsa-pane .fsa-files ul { grid-template-columns: 1fr; gap: 0 }
+.fsa-pane .fsa-composer li { margin-bottom: .6em }
+
 .fsa-results { border: 1px solid var(--hair-strong) }
 .fsa-results th, .fsa-results td { padding: .75em .9em; border-top: 1px solid var(--hair) }
 .fsa-results thead { background: #F4F6FA }
@@ -4970,7 +5021,7 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .pst-head-side { flex: none }
   .pst-tabs button { padding: 22px 20px }
   /* the sessions list makes way so the text can stay readable */
-  .pst-stage { aspect-ratio: 1200 / 800 }
+  .pst-stage { aspect-ratio: 1200 / 860 }
   .fsa { font-size: 1.3cqw }
 }
 @media (max-width: 760px) {
@@ -4978,11 +5029,16 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .pst-tabs li + li { border-left: 0; border-top: 1px solid var(--hair) }
   .pst-tabs button { padding: 20px var(--x4e-pad-x) }
   /* same app, closer in: the thread sits above its side panel */
-  .pst-stage { aspect-ratio: 343 / 640 }
-  .fsa { inset: 4cqw 4cqw 9cqw; font-size: 3.05cqw }
+  .pst-stage { aspect-ratio: 343 / 690 }
+  .fsa { inset: 70px 4cqw 9cqw; font-size: 3.05cqw }
+  .pst-switch { top: 14px }
   .fsa-rail { display: none }
   .fsa-view { flex-direction: column }
   .fsa-panel { flex: 0 0 auto }
+  .fsa-sheet { flex: none }
+  .fsa-sheet tbody tr:nth-child(n + 6) { display: none }
+  .fsa-pane { flex: 1; min-height: 0; border-left: 0 }
+  .fsa-pane .fsa-main { flex: 1; min-height: 0 }
   .fsa-main:not(.fsa-empty) .fsa-composer { display: none }
   .fsa-files ul { grid-template-columns: 1fr; gap: 0 }
   .fsa-composer li { margin-bottom: .6em }
@@ -4993,7 +5049,7 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .fsa-filing th, .fsa-filing td { padding: .5em }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fsa-view, .fsa-view *, .fsa .fsa-composer li.is-in { animation: none }
+  .fsa--excel, .fsa-view, .fsa-view *, .fsa .fsa-composer li.is-in { animation: none }
   .fsa svg.fsa-pointer { display: none }
   .pst-tabs i { transition: none }
 }

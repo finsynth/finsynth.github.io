@@ -2,8 +2,13 @@
     the numbers in each task agree with each other, so change them as a set. */
 export type DemoFile = { name: string; kind: 'xlsx' | 'docx' | 'pdf' }
 
+/** FinSynth runs in both; the chat shows one or the other. */
+export type Surface = 'excel' | 'web'
+
 export type DemoTask = {
   title: string
+  /** where the task plays until the visitor picks for themselves */
+  surface: Surface
   ask: string
   files: DemoFile[]
   answer: string
@@ -22,6 +27,7 @@ export type DemoTask = {
 export const DEMO_TASKS: DemoTask[] = [
   {
     title: 'Model the debt schedule',
+    surface: 'excel',
     ask: 'Build the debt schedule for Alder from the 10-K and link it to our model',
     files: [
       { name: 'Alder_Model.xlsx', kind: 'xlsx' },
@@ -55,6 +61,7 @@ export const DEMO_TASKS: DemoTask[] = [
   },
   {
     title: 'Turn the Q3 call into a note',
+    surface: 'web',
     ask: 'Turn the Brightwell Q3 call into a note in our template',
     files: [
       { name: 'Q3_Call_Transcript.pdf', kind: 'pdf' },
@@ -93,6 +100,7 @@ export const DEMO_TASKS: DemoTask[] = [
   },
   {
     title: 'Break out segment growth',
+    surface: 'excel',
     ask: 'Break out Corvane’s revenue by segment and add it to our model',
     files: [
       { name: 'Corvane_Model.xlsx', kind: 'xlsx' },
