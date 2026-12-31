@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import ExcelMark from '@/components/visuals/ExcelMark'
 import { ADDIN_URL, APP_HREF } from '@/components/layout/AskParts'
 import { DEMO_TASKS, type DemoFile, type DemoTask } from '@/data/productDemo'
@@ -7,27 +6,23 @@ import useReveal from '@/hooks/useReveal'
 
 // one pass of the chat, as [step, what happens, ms]
 const BEATS = [
-  [0, 'open', 900],
-  [0, 'file1', 1200],
-  [0, 'file2', 1200],
-  [0, 'file3', 1300],
-  [0, 'type', 2400],
-  [0, 'send', 1100],
-  [1, 'answer', 3000],
-  [1, 'file', 1000],
-  [1, 'output', 3400],
-  [1, 'apply', 1000],
-  [1, 'applied', 1800],
-  [2, 'cite1', 2800],
-  [2, 'cite2', 2600],
-  [2, 'cite3', 3400],
+  [0, 'open', 500],
+  [0, 'file1', 650],
+  [0, 'file2', 650],
+  [0, 'file3', 700],
+  [0, 'type', 1500],
+  [0, 'send', 650],
+  [1, 'answer', 2400],
+  [2, 'cite1', 1600],
+  [2, 'cite2', 1500],
+  [2, 'cite3', 2000],
 ] as const
 type Beat = (typeof BEATS)[number][1]
 const ORDER = BEATS.map(([, name]) => name)
 const reached = (beat: Beat, mark: Beat) => ORDER.indexOf(beat) >= ORDER.indexOf(mark)
 const DURATIONS = BEATS.map(([, , ms]) => ms)
 // the beat to jump to when a step is picked while the film is stopped
-const STILLS: Beat[] = ['type', 'output', 'cite1']
+const STILLS: Beat[] = ['type', 'answer', 'cite1']
 
 const STEPS = [
   {
@@ -49,9 +44,6 @@ const ICONS = {
   send: 'M12 19V5M6 11l6-6 6 6',
   doc: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M9 7h6M9 11h6M9 15h4',
   cite: 'M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5',
-  review:
-    'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',
-  check: 'M20 6 9 17l-5-5',
   pause: 'M9 5v14M15 5v14',
   play: 'm8 5 11 7-11 7z',
 }
@@ -116,7 +108,7 @@ function NewChat({ task, beat }: { task: DemoTask; beat: Beat }) {
         <p>
           {typed ? (
             task.ask.split(' ').map((word, i) => (
-              <span key={i} style={{ animationDelay: `${i * 0.12}s` }}>
+              <span key={i} style={{ animationDelay: `${i * 0.06}s` }}>
                 {word}{' '}
               </span>
             ))
@@ -185,84 +177,11 @@ function SourcePanel({ task, at }: { task: DemoTask; at: number }) {
   )
 }
 
-function OutputPanel({ task, beat }: { task: DemoTask; beat: Beat }) {
-  const { output } = task
-  const applied = beat === 'applied'
-  return (
-    <div className="fsa-panel" key="output">
-      <div className="fsa-head">
-        <FileMark kind={output.file.kind} />
-        <b>{output.file.name}</b>
-        {'rows' in output && (
-          <>
-            <em className="is-added">+{output.added}</em>
-            <em className="is-removed">−{output.removed}</em>
-          </>
-        )}
-      </div>
-      {'rows' in output ? (
-        <div className="fsa-sheet">
-          <table>
-            <thead>
-              <tr>
-                <th />
-                {output.head.map((h) => (
-                  <th key={h}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {output.rows.map(({ name, removed, cells }, r) => (
-                <tr key={name} className={removed && 'is-removed'}>
-                  <td>{r + 7}</td>
-                  <th>{name}</th>
-                  {cells.map((c, i) => (
-                    <td key={i} className={!removed && i > 1 ? 'is-added' : undefined}>
-                      {c}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="fsa-note">
-          <h3>{output.title}</h3>
-          {output.sections.map(([title, body]) => (
-            <p key={title}>
-              <b>{title}</b>
-              <span>{body}</span>
-            </p>
-          ))}
-        </div>
-      )}
-      <div className="fsa-foot">
-        <span>{output.changes}</span>
-        <span className={`fsa-go${beat === 'apply' ? ' is-pressed' : ''}`}>
-          {applied && <Icon name="check" />}
-          {applied ? output.done : output.action}
-          {beat === 'apply' && <Pointer />}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-/** The running chat: the answer, the finished file, then the source behind each figure. */
+/** The running chat: the answer, then the source behind each figure. */
 function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
-  const threadRef = useRef<HTMLDivElement>(null)
   const citing = reached(beat, 'cite1')
-  const showsFile = reached(beat, 'file') && !citing
-  const showsOutput = reached(beat, 'output') && !citing
   const { head, rows, citedCol } = task.results
   const at = Math.min(Math.max(ORDER.indexOf(beat) - ORDER.indexOf('cite1'), 0), rows.length - 1)
-
-  // on a phone the thread is taller than its box, so follow it down to the file
-  useEffect(() => {
-    const el = threadRef.current
-    el?.scrollTo({ top: showsFile ? el.scrollHeight : 0, behavior: 'smooth' })
-  }, [showsFile])
 
   return (
     <>
@@ -270,7 +189,7 @@ function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
         <div className="fsa-head">
           <b>{task.title}</b>
         </div>
-        <div className="fsa-thread" ref={threadRef}>
+        <div className="fsa-thread">
           <p className="fsa-user">{task.ask}</p>
           <div className="fsa-turn">
             <p>{task.answer}</p>
@@ -303,17 +222,6 @@ function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
                 ))}
               </tbody>
             </table>
-            <div className={`fsa-card${showsOutput ? ' is-on' : ''}`}>
-              <FileMark kind={task.output.file.kind} />
-              <p>
-                <b>{task.output.file.name}</b>
-                <small>{task.output.changes}</small>
-              </p>
-              <span className="fsa-tile">
-                <Icon name="review" />
-                {beat === 'file' && <Pointer />}
-              </span>
-            </div>
           </div>
         </div>
         <div className="fsa-composer fsa-reply">
@@ -327,12 +235,11 @@ function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
         </div>
       </div>
       {citing && <SourcePanel task={task} at={at} />}
-      {showsOutput && <OutputPanel task={task} beat={beat} />}
     </>
   )
 }
 
-/** Three steps across the top, the FinSynth chat underneath playing through them on a loop. */
+/** The FinSynth chat playing on a loop, with the three steps it goes through underneath. */
 export default function ProductSection({ id = 'product' }: { id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
   const { ref, at, seek, paused, setPaused } = useFilm<HTMLDivElement>(
@@ -384,25 +291,6 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
             </div>
           </div>
           <div ref={ref}>
-            <ol className="pst-tabs">
-              {STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <button type="button" aria-pressed={i === step} onClick={() => pick(i)}>
-                    {i === step && (
-                      <i
-                        key={pass}
-                        style={{
-                          '--p': paused ? 1 : done / total,
-                          transitionDuration: `${BEATS[at % BEATS.length][2]}ms`,
-                        }}
-                      />
-                    )}
-                    <b>{s.title}</b>
-                    <span>{s.body}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
             <div className="x4e-stage fiag-stage pst-stage">
               <div className="fsa" aria-hidden="true">
                 <div className="fsa-rail">
@@ -424,8 +312,26 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
               >
                 <Icon name={paused ? 'play' : 'pause'} />
               </button>
-              <span className="pst-example">Example</span>
             </div>
+            <ol className="pst-tabs">
+              {STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <button type="button" aria-pressed={i === step} onClick={() => pick(i)}>
+                    {i === step && (
+                      <i
+                        key={pass}
+                        style={{
+                          '--p': paused ? 1 : done / total,
+                          transitionDuration: `${BEATS[at % BEATS.length][2]}ms`,
+                        }}
+                      />
+                    )}
+                    <b>{s.title}</b>
+                    <span>{s.body}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

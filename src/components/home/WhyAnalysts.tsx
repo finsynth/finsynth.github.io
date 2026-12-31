@@ -1,4 +1,4 @@
-/** Metrics band under the Excel section: shares .wrap so its edges meet the frame's.
+/** Metrics band under the product section: shares .wrap so its edges meet the frame's.
  *  Column count follows NUMBERS via --n, so cutting a figure never leaves an empty cell. */
 const NUMBERS = [
   { value: '80%', label: 'Time saved' },

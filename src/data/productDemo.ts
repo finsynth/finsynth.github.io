@@ -17,15 +17,6 @@ export type DemoTask = {
   source: { label: string; title: string; sub: string } & (
     { head: string[]; rows: string[][] } | { quotes: [who: string, text: string][] }
   )
-  output: { file: DemoFile; changes: string; action: string; done: string } & (
-    | {
-        head: string[]
-        added: number
-        removed: number
-        rows: { name: string; removed?: true; cells: string[] }[]
-      }
-    | { title: string; sections: [title: string, body: string][] }
-  )
 }
 
 export const DEMO_TASKS: DemoTask[] = [
@@ -59,28 +50,6 @@ export const DEMO_TASKS: DemoTask[] = [
         ['Less: due within one year', '(60)', '(60)'],
         ['Long-term debt', '1,440', '1,500'],
         ['Cash and cash equivalents', '320', '285'],
-      ],
-    },
-    output: {
-      file: { name: 'Alder_Model.xlsx', kind: 'xlsx' },
-      changes: '22 cells changed',
-      action: 'Apply to workbook',
-      done: 'Applied',
-      added: 20,
-      removed: 2,
-      head: ['Debt schedule', '2025', '2026', '2027E', '2028E'],
-      rows: [
-        { name: 'Term loan, opening', cells: ['720', '660', '600', '540'] },
-        { name: 'Repayment', cells: ['(60)', '(60)', '(60)', '(60)'] },
-        { name: 'Term loan, closing', cells: ['660', '600', '540', '480'] },
-        { name: 'Senior notes', cells: ['900', '900', '900', '900'] },
-        { name: 'Total debt', cells: ['1,560', '1,500', '1,440', '1,380'] },
-        { name: 'Term loan interest', cells: ['45', '41', '37', '33'] },
-        { name: 'Notes interest', cells: ['45', '45', '45', '45'] },
-        { name: 'Interest expense', cells: ['90', '86', '82', '78'] },
-        { name: 'Cash', cells: ['285', '320', '380', '470'] },
-        { name: 'Net debt', cells: ['1,275', '1,180', '1,060', '910'] },
-        { name: 'Interest, typed in', removed: true, cells: ['', '', '95', '95'] },
       ],
     },
   },
@@ -121,21 +90,6 @@ export const DEMO_TASKS: DemoTask[] = [
         ],
       ],
     },
-    output: {
-      file: { name: 'Brightwell_Q3_Note.docx', kind: 'docx' },
-      changes: '1 page, in your template',
-      action: 'Download note',
-      done: 'Downloaded',
-      title: 'Brightwell Q3: all three targets raised',
-      sections: [
-        [
-          'What changed',
-          'Full-year revenue growth moves to 8% from 6%. Gross margin moves to 32% from 31%',
-        ],
-        ['Why it changed', 'Freight costs eased, and the company is opening stores faster'],
-        ['What to watch', 'Whether 55 openings, up from 40, hold back margin next year'],
-      ],
-    },
   },
   {
     title: 'Break out segment growth',
@@ -165,25 +119,6 @@ export const DEMO_TASKS: DemoTask[] = [
         ['Services', '341', '310'],
         ['Hardware', '190', '200'],
         ['Total revenue', '1,056', '930'],
-      ],
-    },
-    output: {
-      file: { name: 'Corvane_Model.xlsx', kind: 'xlsx' },
-      changes: '16 cells changed',
-      action: 'Apply to workbook',
-      done: 'Applied',
-      added: 14,
-      removed: 2,
-      head: ['Revenue by segment', 'Q1', 'Q2', 'Q3', 'Q4E'],
-      rows: [
-        { name: 'Cloud', cells: ['462', '493', '525', '556'] },
-        { name: 'Services', cells: ['325', '333', '341', '349'] },
-        { name: 'Hardware', cells: ['196', '193', '190', '187'] },
-        { name: 'Total revenue', cells: ['983', '1,019', '1,056', '1,092'] },
-        { name: 'Cloud share', cells: ['47.0%', '48.4%', '49.7%', '50.9%'] },
-        { name: 'Services share', cells: ['33.1%', '32.7%', '32.3%', '32.0%'] },
-        { name: 'Hardware share', cells: ['19.9%', '18.9%', '18.0%', '17.1%'] },
-        { name: 'Total, typed in', removed: true, cells: ['', '', '1,050', '1,080'] },
       ],
     },
   },
