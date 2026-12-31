@@ -4814,20 +4814,9 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .fsa th { font-weight: 500; text-align: left }
 .fsa thead th { font-weight: 600 }
 .fsa thead th:not(:first-child), .fsa td { text-align: right }
-.fsa-nav { flex: none; display: flex; gap: .7em }
-.fsa-rail { display: grid; align-content: start; gap: .4em; color: #4A5568 }
-.fsa-rail span { display: grid; place-items: center; width: 2.5em; height: 2.2em; border-radius: .5em }
-.fsa-rail .is-on { background: var(--accent-soft); color: var(--accent) }
-.fsa-side, .fsa-main, .fsa-panel { border-radius: .8em; background: #fff; box-shadow: 0 .1em .5em rgba(20, 34, 80, .1); overflow: hidden }
-.fsa-side { width: 16em; padding: 1em .7em }
-.fsa-side-head { display: flex; align-items: center; justify-content: space-between; padding: 0 .4em; color: var(--secondary) }
-.fsa-side-head svg:first-child { width: 1.6em; height: 1.6em; color: var(--accent) }
-.fsa-new { display: flex; align-items: center; justify-content: center; gap: .5em; margin: 1em 0 .3em; padding: .55em; border: 1px solid var(--hair-strong); border-radius: .5em; font-weight: 500 }
-.fsa-side small { display: block; margin: 1.1em .5em .4em }
-.fsa-side p { display: flex; gap: .6em; padding: .4em .5em; border-radius: .4em; font-size: .92em; color: #4A5568 }
-.fsa-side p span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.fsa-side em { font-style: normal; color: var(--secondary) }
-.fsa-side .is-on { background: #F1F3F7; font-weight: 600; color: var(--ink) }
+.fsa-rail { flex: none; width: 2.6em; padding-top: .7em; color: var(--accent) }
+.fsa .fsa-rail svg { display: block; width: 1.9em; height: auto; margin: 0 auto }
+.fsa-main, .fsa-panel { border-radius: .8em; background: #fff; box-shadow: 0 .1em .5em rgba(20, 34, 80, .1); overflow: hidden }
 
 .fsa-view { flex: 1; min-width: 0; display: flex; gap: .7em; animation: pst-in .45s ease-out }
 .fsa-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column }
@@ -4838,9 +4827,10 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .fsa-thread > * { flex: none }
 .fsa-user { background: #F1F3F7; border-radius: .7em }
 .fsa .fsa-user { padding: .9em 1.1em }
-.fsa-calls { display: grid; gap: .8em; color: #5B6577; font-size: .95em }
-.fsa-calls li { display: flex; align-items: center; gap: .6em; animation: pst-in .4s ease-out both }
 .fsa-turn { display: grid; gap: 1.3em; animation: pst-in .45s ease-out }
+.fsa-turn > * { animation: pst-in .45s ease-out both }
+.fsa-turn > :nth-child(2) { animation-delay: .35s }
+.fsa-turn > :nth-child(3) { animation-delay: .7s }
 .fsa-card { display: flex; align-items: center; gap: .9em; width: 100%; padding: 1em 1.1em; border: 1px solid var(--hair-strong); border-radius: .7em; background: #fff; text-align: left }
 .fsa-card > :nth-child(2) { flex: 1; min-width: 0 }
 .fsa-card b, .fsa-card small { display: block }
@@ -4855,22 +4845,31 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 @keyframes fsa-glide { from { opacity: 0; transform: translate(7em, 5em) } 40% { opacity: 1 } }
 .fsa .is-pressed { position: relative; animation: fsa-press .3s .55s ease-out }
 @keyframes fsa-press { 50% { transform: scale(.94) } }
-.fsa-composer { flex: none; margin: 0 1.2em 1.2em; transition: border-color .25s, background .25s, box-shadow .25s; padding: .9em .9em .8em 1.1em; border: 1px solid var(--hair-strong); border-radius: .8em; box-shadow: 0 .3em 1em rgba(20, 34, 80, .06) }
-.fsa-composer > p { color: var(--secondary) }
-.fsa-composer > div { display: flex; align-items: center; justify-content: space-between; margin-top: .8em; color: #4A5568 }
-.fsa-composer > div b { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--accent); color: #fff }
+.fsa-composer { flex: none; border: 1px solid var(--hair-strong); background: #fff; transition: border-color .25s, background .25s, box-shadow .25s }
+.fsa-composer i:not(.fsa-kind) { flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: #F1F3F7; color: #4A5568 }
+.fsa-composer > b, .fsa-bar b { flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: #E3E7EF; color: #fff; transition: background .25s }
+.fsa-reply { display: flex; align-items: center; gap: .8em; margin: 0 1.2em 1.2em; padding: .5em; border-radius: 2em; box-shadow: 0 .3em 1em rgba(20, 34, 80, .06) }
+.fsa-reply p { flex: 1; color: var(--secondary) }
 .fsa-empty { align-items: center; justify-content: center; gap: 2em }
 .fsa-empty h3 { max-width: 90%; font-size: 1.9em; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; text-align: center; text-wrap: balance; color: var(--accent) }
-.fsa-empty .fsa-composer { width: 46em; max-width: 92%; margin: 0; padding: 1.2em }
-.fsa-empty .fsa-composer > p { font-size: 1.15em; color: var(--ink) }
-.fsa-empty .fsa-composer > div { margin-top: 2em }
+.fsa-empty .fsa-composer { width: 50em; max-width: 92%; padding: 1.2em; border-radius: 1.4em; box-shadow: 0 .1em .3em rgba(20, 34, 80, .06), 0 1.4em 3em -1em rgba(20, 34, 110, .2) }
+.fsa-empty .fsa-composer > p { min-height: 3em; padding: .1em .3em; font-size: 1.2em; line-height: 1.5; color: var(--ink) }
+.fsa-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 1em }
+.fsa-composer.is-typed { border-color: var(--accent) }
+.is-typed .fsa-bar b { background: var(--accent) }
 .fsa-composer.is-over { border-color: var(--accent); background: #F6F8FF; box-shadow: 0 0 0 .3em var(--accent-soft) }
 .fsa-composer p em { font-style: normal; color: var(--secondary) }
 .fsa-composer p span { animation: fsa-word .12s linear both }
 @keyframes fsa-word { from { opacity: 0 } }
-.fsa-composer ul { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 1.2em }
-/* every file keeps its place from the start, so nothing jumps as they land */
-.fsa-composer li { position: relative; display: flex; align-items: center; gap: .5em; padding: .4em .7em .4em .45em; border: 1px solid var(--hair-strong); border-radius: .5em; background: #fff; font-size: .95em; visibility: hidden }
+/* the row opens with the first file and holds room for the rest, so the box moves once */
+.fsa-files { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease-out }
+.fsa-files.is-open { grid-template-rows: 1fr }
+.fsa-files ul { min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: .6em }
+.fsa-composer li { position: relative; display: flex; align-items: center; gap: .7em; min-width: 0; margin-bottom: 1.1em; padding: .6em .7em; border: 1px solid var(--hair-strong); border-radius: .8em; background: #fff; visibility: hidden }
+.fsa-composer li .fsa-kind { display: grid; place-items: center; height: 3.2em; min-width: 3.6em; border-radius: .6em }
+.fsa-composer li > span { min-width: 0; line-height: 1.3 }
+.fsa-composer li b, .fsa-composer li small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.fsa-composer li b { font-weight: 500 }
 .fsa-composer li.is-in { visibility: visible; animation: fsa-drop .95s cubic-bezier(.3, .1, .2, 1) both }
 @keyframes fsa-drop {
   from { opacity: 0; transform: translate(20em, 15em) rotate(9deg) scale(1.35); box-shadow: 0 1.4em 2.4em -.4em rgba(16, 34, 110, .4) }
@@ -4882,9 +4881,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 
 .fsa-panel { flex: 0 0 47%; display: flex; flex-direction: column; animation: pst-in .4s ease-out }
 .fsa-panel h3 { font-size: 1.15em; line-height: 1.3 }
-.fsa-plan { flex: 1; padding: 1.5em 1.6em }
-.fsa-plan ol { display: grid; gap: 1.4em; margin-top: 1.4em }
-.fsa-plan li p { margin-top: .3em; color: #4A5568 }
 .fsa-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .9em 1.2em; border-top: 1px solid var(--hair); color: var(--secondary) }
 .fsa-foot .fsa-go { display: flex; align-items: center; justify-content: center; gap: .5em; padding: .65em 1.1em; border: 0; border-radius: .5em; background: var(--accent); color: #fff; font-weight: 500 }
 .fsa-go:only-child { flex: 1 }
@@ -4923,7 +4919,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .pst-head-side { flex: none }
   .pst-tabs button { padding: 22px 20px }
   /* the sessions list makes way so the text can stay readable */
-  .fsa-side { display: none }
   .pst-stage { aspect-ratio: 1200 / 800 }
   .pst-example { bottom: 5px }
   .fsa { font-size: 1.3cqw }
@@ -4935,13 +4930,16 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   /* same app, closer in: the thread sits above its side panel */
   .pst-stage { aspect-ratio: 343 / 640 }
   .fsa { inset: 4cqw 4cqw 9cqw; font-size: 3.05cqw }
-  .fsa-nav { display: none }
+  .fsa-rail { display: none }
   .fsa-view { flex-direction: column }
   .fsa-panel { flex: 0 0 auto }
   .fsa-main:not(.fsa-empty) .fsa-composer { display: none }
+  .fsa-files ul { grid-template-columns: 1fr; gap: 0 }
+  .fsa-composer li { margin-bottom: .6em }
+  .fsa-empty .fsa-composer > p { margin-top: .4em }
   .fsa-thread { gap: 1em; }
-  .fsa-filing, .fsa-plan { padding: 1.1em 1.2em }
-  .fsa-filing table, .fsa-plan ol { margin-top: .8em; gap: .8em }
+  .fsa-filing { padding: 1.1em 1.2em }
+  .fsa-filing table { margin-top: .8em }
   .fsa-filing th, .fsa-filing td { padding: .5em }
   .fsa-sheet th, .fsa-sheet td { padding: .3em .4em }
 }

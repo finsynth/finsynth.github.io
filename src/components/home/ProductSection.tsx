@@ -13,23 +13,21 @@ const BEATS = [
   [0, 'file3', 1300],
   [0, 'type', 2400],
   [0, 'send', 1100],
-  [1, 'calls', 2900],
-  [1, 'plan', 2800],
-  [1, 'execute', 1100],
-  [2, 'cite1', 2600],
-  [2, 'cite2', 2400],
-  [2, 'cite3', 2400],
-  [2, 'file', 1000],
-  [2, 'output', 2600],
-  [2, 'apply', 1000],
-  [2, 'applied', 1800],
+  [1, 'answer', 3000],
+  [1, 'file', 1000],
+  [1, 'output', 3400],
+  [1, 'apply', 1000],
+  [1, 'applied', 1800],
+  [2, 'cite1', 2800],
+  [2, 'cite2', 2600],
+  [2, 'cite3', 3400],
 ] as const
 type Beat = (typeof BEATS)[number][1]
 const ORDER = BEATS.map(([, name]) => name)
 const reached = (beat: Beat, mark: Beat) => ORDER.indexOf(beat) >= ORDER.indexOf(mark)
 const DURATIONS = BEATS.map(([, , ms]) => ms)
 // the beat to jump to when a step is picked while the film is stopped
-const STILLS: Beat[] = ['type', 'plan', 'cite1']
+const STILLS: Beat[] = ['type', 'output', 'cite1']
 
 const STEPS = [
   {
@@ -47,15 +45,9 @@ const STEPS = [
 ]
 
 const ICONS = {
-  chat: 'M21 12a8.5 8.5 0 0 1-12.4 7.5L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12',
-  table:
-    'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 9h18M3 15h18M9 3v18',
-  folder: 'M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  search: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14M20 20l-4-4',
   plus: 'M12 5v14M5 12h14',
   send: 'M12 19V5M6 11l6-6 6 6',
   doc: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M9 7h6M9 11h6M9 15h4',
-  done: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M8.5 12l2.5 2.5 4.5-4.5',
   cite: 'M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5',
   review:
     'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',
@@ -92,81 +84,35 @@ const Pointer = () => (
   </svg>
 )
 
+const KINDS = { xlsx: 'Excel', docx: 'Word', pdf: 'PDF' }
+
 const FileMark = ({ kind }: { kind: DemoFile['kind'] }) => (
   <i className={`fsa-kind fsa-kind--${kind}`}>{kind}</i>
 )
-
-const OLDER = [
-  ['Why does my balance sheet not check', '2d'],
-  ['Pull EV/EBITDA and P/E comps', '3d'],
-  ['Run a sensitivity on WACC', '3d'],
-  ['Draft LBO assumptions', '5d'],
-  ['Rebuild the driver tab', '1w'],
-  ['Add a working capital schedule', '1w'],
-  ['Restate the revenue build', '2w'],
-  ['Summarise the risk factors', '3w'],
-]
-
-function Sidebar({ current }: { current: string }) {
-  const today = DEMO_TASKS.map(({ title }) => [title, title === current ? 'now' : '2h'])
-  return (
-    <div className="fsa-nav">
-      <div className="fsa-rail">
-        <span className="is-on">
-          <Icon name="chat" />
-        </span>
-        <span>
-          <Icon name="table" />
-        </span>
-        <span>
-          <Icon name="folder" />
-        </span>
-      </div>
-      <div className="fsa-side">
-        <div className="fsa-side-head">
-          <LogoMark />
-          <Icon name="search" />
-        </div>
-        <span className="fsa-new">
-          <Icon name="plus" />
-          New chat
-        </span>
-        {[
-          { label: 'Today', rows: today },
-          { label: 'Earlier', rows: OLDER },
-        ].map(({ label, rows }) => (
-          <div key={label}>
-            <small>{label}</small>
-            {rows.map(([title, age]) => (
-              <p key={title} className={title === current ? 'is-on' : undefined}>
-                <span>{title}</span>
-                <em>{age}</em>
-              </p>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 /** A new chat: the files are dragged in one by one, then the question is typed and sent. */
 function NewChat({ task, beat }: { task: DemoTask; beat: Beat }) {
   const dropped = Math.min(ORDER.indexOf(beat), task.files.length)
   const typed = reached(beat, 'type')
+  const state = typed ? ' is-typed' : beat.startsWith('file') ? ' is-over' : ''
   return (
     <div className="fsa-main fsa-empty">
       <h3>Run any analysis with cell-level citations</h3>
-      <div className={`fsa-composer${beat.startsWith('file') ? ' is-over' : ''}`}>
-        <ul>
-          {task.files.map(({ name, kind }, i) => (
-            <li key={name} className={i < dropped ? 'is-in' : undefined}>
-              <FileMark kind={kind} />
-              {name}
-              {i < dropped && <Pointer />}
-            </li>
-          ))}
-        </ul>
+      <div className={`fsa-composer${state}`}>
+        <div className={`fsa-files${dropped ? ' is-open' : ''}`}>
+          <ul>
+            {task.files.map(({ name, kind }, i) => (
+              <li key={name} className={i < dropped ? 'is-in' : undefined}>
+                <FileMark kind={kind} />
+                <span>
+                  <b>{name}</b>
+                  <small>{KINDS[kind]}</small>
+                </span>
+                {i < dropped && <Pointer />}
+              </li>
+            ))}
+          </ul>
+        </div>
         <p>
           {typed ? (
             task.ask.split(' ').map((word, i) => (
@@ -178,43 +124,15 @@ function NewChat({ task, beat }: { task: DemoTask; beat: Beat }) {
             <em>Ask anything about your files</em>
           )}
         </p>
-        <div>
-          <Icon name="plus" />
+        <div className="fsa-bar">
+          <i>
+            <Icon name="plus" />
+          </i>
           <b className={beat === 'send' ? 'is-pressed' : undefined}>
             <Icon name="send" />
             {beat === 'send' && <Pointer />}
           </b>
         </div>
-      </div>
-    </div>
-  )
-}
-
-function PlanPanel({ task, beat }: { task: DemoTask; beat: Beat }) {
-  return (
-    <div className="fsa-panel" key="plan">
-      <div className="fsa-head">
-        <span>Proposed plan</span>
-      </div>
-      <div className="fsa-plan">
-        <h3>{task.plan.name}</h3>
-        <ol>
-          {task.plan.steps.map(([title, body], i) => (
-            <li key={title}>
-              <b>
-                Step {i + 1}: {title}
-              </b>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="fsa-foot">
-        <span className={`fsa-go${beat === 'execute' ? ' is-pressed' : ''}`}>
-          <Icon name="check" />
-          Execute plan
-          {beat === 'execute' && <Pointer />}
-        </span>
       </div>
     </div>
   )
@@ -331,12 +249,12 @@ function OutputPanel({ task, beat }: { task: DemoTask; beat: Beat }) {
   )
 }
 
-/** The running chat: the work and its plan, then the answer with its sources and the finished file. */
+/** The running chat: the answer, the finished file, then the source behind each figure. */
 function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
   const threadRef = useRef<HTMLDivElement>(null)
-  const answered = reached(beat, 'cite1')
-  const showsFile = reached(beat, 'file')
-  const showsOutput = reached(beat, 'output')
+  const citing = reached(beat, 'cite1')
+  const showsFile = reached(beat, 'file') && !citing
+  const showsOutput = reached(beat, 'output') && !citing
   const { head, rows, citedCol } = task.results
   const at = Math.min(Math.max(ORDER.indexOf(beat) - ORDER.indexOf('cite1'), 0), rows.length - 1)
 
@@ -354,76 +272,61 @@ function Chat({ task, beat }: { task: DemoTask; beat: Beat }) {
         </div>
         <div className="fsa-thread" ref={threadRef}>
           <p className="fsa-user">{task.ask}</p>
-          {answered ? (
-            <div className="fsa-turn" key="answer">
-              <p>{task.answer}</p>
-              <table className="fsa-results">
-                <thead>
-                  <tr>
-                    {head.map((h) => (
-                      <th key={h}>{h}</th>
+          <div className="fsa-turn">
+            <p>{task.answer}</p>
+            <table className="fsa-results">
+              <thead>
+                <tr>
+                  {head.map((h) => (
+                    <th key={h}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ name, cells }, i) => (
+                  <tr key={name}>
+                    <th>{name}</th>
+                    {cells.map((c, col) => (
+                      <td key={col}>
+                        {col === citedCol ? (
+                          <span className={`fsa-cite${i === at && citing ? ' is-on' : ''}`}>
+                            {c}
+                            <Icon name="cite" />
+                            {i === at && citing && <Pointer />}
+                          </span>
+                        ) : (
+                          c
+                        )}
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {rows.map(({ name, cells }, i) => (
-                    <tr key={name}>
-                      <th>{name}</th>
-                      {cells.map((c, col) => (
-                        <td key={col}>
-                          {col === citedCol ? (
-                            <span className={`fsa-cite${i === at && !showsOutput ? ' is-on' : ''}`}>
-                              {c}
-                              <Icon name="cite" />
-                              {i === at && i > 0 && !showsFile && <Pointer />}
-                            </span>
-                          ) : (
-                            c
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div className={`fsa-card${showsOutput ? ' is-on' : ''}`}>
-                <FileMark kind={task.output.file.kind} />
-                <p>
-                  <b>{task.output.file.name}</b>
-                  <small>{task.output.changes}</small>
-                </p>
-                <span className="fsa-tile">
-                  <Icon name="review" />
-                  {beat === 'file' && <Pointer />}
-                </span>
-              </div>
-            </div>
-          ) : (
-            <div className="fsa-turn" key="work">
-              <p>{task.intro}</p>
-              <ul className="fsa-calls">
-                {task.calls.map((c, i) => (
-                  <li key={c} style={{ animationDelay: `${0.4 + i * 0.6}s` }}>
-                    <Icon name="done" />
-                    {c}
-                  </li>
                 ))}
-              </ul>
+              </tbody>
+            </table>
+            <div className={`fsa-card${showsOutput ? ' is-on' : ''}`}>
+              <FileMark kind={task.output.file.kind} />
+              <p>
+                <b>{task.output.file.name}</b>
+                <small>{task.output.changes}</small>
+              </p>
+              <span className="fsa-tile">
+                <Icon name="review" />
+                {beat === 'file' && <Pointer />}
+              </span>
             </div>
-          )}
-        </div>
-        <div className="fsa-composer">
-          <p>Reply to the agent ...</p>
-          <div>
-            <Icon name="plus" />
-            <b>
-              <Icon name="send" />
-            </b>
           </div>
         </div>
+        <div className="fsa-composer fsa-reply">
+          <i>
+            <Icon name="plus" />
+          </i>
+          <p>Ask a follow-up</p>
+          <b>
+            <Icon name="send" />
+          </b>
+        </div>
       </div>
-      {reached(beat, 'plan') && !answered && <PlanPanel task={task} beat={beat} />}
-      {answered && !showsOutput && <SourcePanel task={task} at={at} />}
+      {citing && <SourcePanel task={task} at={at} />}
       {showsOutput && <OutputPanel task={task} beat={beat} />}
     </>
   )
@@ -502,7 +405,9 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
             </ol>
             <div className="x4e-stage fiag-stage pst-stage">
               <div className="fsa" aria-hidden="true">
-                <Sidebar current={task.title} />
+                <div className="fsa-rail">
+                  <LogoMark />
+                </div>
                 <div className="fsa-view" key={`${pass}-${step === 0 ? 'new' : 'chat'}`}>
                   {step === 0 ? (
                     <NewChat task={task} beat={beat} />

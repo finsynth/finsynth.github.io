@@ -6,9 +6,6 @@ export type DemoTask = {
   title: string
   ask: string
   files: DemoFile[]
-  intro: string
-  calls: string[]
-  plan: { name: string; steps: [title: string, body: string][] }
   answer: string
   results: {
     head: string[]
@@ -40,21 +37,6 @@ export const DEMO_TASKS: DemoTask[] = [
       { name: 'Alder_10-K.pdf', kind: 'pdf' },
       { name: 'Debt_Template.xlsx', kind: 'xlsx' },
     ],
-    intro: 'I will read the debt note first, then plan the schedule around your template',
-    calls: [
-      'Read Alder_Model.xlsx',
-      'Found the debt note in the 10-K',
-      'Matched your template to the model',
-      'Drafted plan',
-    ],
-    plan: {
-      name: 'Alder debt schedule',
-      steps: [
-        ['Pull the balances', 'Every loan, note and cash balance from the 10-K, with its line'],
-        ['Build the schedule', 'Opening balance, repayment and interest, using your template'],
-        ['Link the model', 'Feed interest and net debt into your forecast with live formulas'],
-      ],
-    },
     answer: 'The schedule is in your model. Net debt falls to $910 million by 2028',
     results: {
       head: ['$ million', '2026', '2027E', '2028E'],
@@ -110,21 +92,6 @@ export const DEMO_TASKS: DemoTask[] = [
       { name: 'Note_Template.docx', kind: 'docx' },
       { name: 'Brightwell_Model.xlsx', kind: 'xlsx' },
     ],
-    intro: 'I will compare what management said with last quarter, then plan the note',
-    calls: [
-      'Read Q3_Call_Transcript.pdf',
-      'Found last quarter’s guidance',
-      'Matched the sections in your template',
-      'Drafted plan',
-    ],
-    plan: {
-      name: 'Brightwell Q3 call note',
-      steps: [
-        ['Find what changed', 'Compare the new guidance with last quarter, line by line'],
-        ['Write the note', 'Follow the sections and length of your template'],
-        ['Cite every claim', 'Link each figure to the speaker and the line in the transcript'],
-      ],
-    },
     answer: 'The note is ready. Brightwell raised all three full-year targets',
     results: {
       head: ['Full-year guidance', 'Before', 'Now'],
@@ -178,21 +145,6 @@ export const DEMO_TASKS: DemoTask[] = [
       { name: 'Corvane_10-Q.pdf', kind: 'pdf' },
       { name: 'Segment_Notes.docx', kind: 'docx' },
     ],
-    intro: 'I will take the segments from the filing, then plan how they fit your model',
-    calls: [
-      'Read Corvane_Model.xlsx',
-      'Found the segment note in the 10-Q',
-      'Checked the segments add up to total revenue',
-      'Drafted plan',
-    ],
-    plan: {
-      name: 'Corvane revenue by segment',
-      steps: [
-        ['Pull the segments', 'Revenue for each segment from the 10-Q, with its source line'],
-        ['Add them to the model', 'New rows above total revenue, using your formatting'],
-        ['Rebuild the total', 'Replace the typed-in total with the sum of the segments'],
-      ],
-    },
     answer: 'The segments are in your model. Cloud drives the growth, up 25%',
     results: {
       head: ['$ million', 'Q3 last year', 'Q3', 'Growth'],
