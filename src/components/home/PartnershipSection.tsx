@@ -84,6 +84,22 @@ const STAGES: { when: string; title: string; body: string; visual: ReactNode }[]
   },
 ]
 
+// what a firm gets from us whichever stage it is at
+const POINTS = [
+  {
+    title: 'Built by people who know research',
+    body: 'Our team has spent years in finance, so we already know how investment teams work',
+  },
+  {
+    title: 'Ready on day one',
+    body: 'Global coverage works out of the box. Your team can start with its first question',
+  },
+  {
+    title: 'Better as AI moves forward',
+    body: 'We bring new AI capabilities into FinSynth and fit them to your work as they arrive',
+  },
+]
+
 const MID = 165
 const STRANDS = [-48, -36, -24, -12, 0, 12, 24, 36, 48]
 /** One strand of light, from its own height on the left to the shared line at x = 1000. */
@@ -182,6 +198,14 @@ export default function PartnershipSection({ id = 'partnership' }: { id?: string
                 </li>
               ))}
             </ol>
+            <ul className="prt-points">
+              {POINTS.map(({ title, body }) => (
+                <li className="prt-copy" key={title}>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

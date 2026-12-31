@@ -4699,7 +4699,10 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 /* ════════ PARTNERSHIP (src/components/home/PartnershipSection.tsx) ════════ */
 .prt .x4e-head-copy p { margin: 18px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--secondary) }
 /* the beams are the top 27.5cqw of the ground; the cards start just under them and the copy follows below the blue */
-.prt-body { container-type: inline-size; border-top: 1px solid var(--hair) }
+.prt-body {
+  --prt-blue: url('/assets/img/grain.svg') 0 0 / 320px 320px, linear-gradient(196deg, #2F55D6 0%, #1B34A6 38%, #2F55D6 74%, #79A8F2 100%);
+  container-type: inline-size; border-top: 1px solid var(--hair);
+}
 .prt-ground {
   height: 45cqw; overflow: hidden;
   background:
@@ -4729,9 +4732,13 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .prt-stages { position: relative; list-style: none; margin: -18.5cqw 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .prt-stages > li { display: flex; flex-direction: column }
 .prt-visual { height: 18.5cqw; padding: 0 2.6cqw; font-size: 1.16cqw; line-height: 1.4; color: var(--ink) }
-.prt-visual > * { height: 16cqw; margin: 0; border-radius: .9em; background: #fff; box-shadow: 0 1.6em 4em -1em rgba(16, 34, 110, .5) }
+.prt-visual > * { height: 16cqw; margin: 0; border-radius: .9em; background: #fff; box-shadow: 0 .8em 1.8em -.6em rgba(16, 34, 110, .5) }
 .prt-copy { flex: 1; padding: 34px var(--x4e-pad-x) 48px }
 .prt-stages > li + li .prt-copy { border-left: 1px solid var(--hair); padding-left: 34px }
+.prt-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair) }
+.prt-points li + li { border-left: 1px solid var(--hair); padding-left: 34px }
+.prt-points .prt-copy { align-self: stretch; padding-top: 24px; padding-bottom: 40px }
+.prt-points h3 { font-size: 20px }
 .prt-when { font-size: 14px; font-weight: 500; color: var(--accent) }
 .prt-copy h3 { margin: 10px 0 0; font-family: var(--font-display); font-weight: 450; font-size: 24px; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; color: var(--ink) }
 .prt-copy p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body-gray) }
@@ -4759,13 +4766,16 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .prt-ground, .prt-beams { height: clamp(210px, 34cqw, 300px) }
   .prt-tie { display: none }
   .prt-stages { margin: 0; grid-template-columns: minmax(0, 1fr) }
-  .prt-stages > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 32px; padding: 32px var(--x4e-pad-x); border-top: 1px solid var(--hair) }
-  .prt-copy, .prt-stages > li + li .prt-copy { order: -1; padding: 0; border: 0 }
-  .prt-visual { height: auto; padding: 0; font-size: 14px }
-  .prt-visual > * { height: 176px; box-shadow: none; border: 1px solid var(--hair) }
+  .prt-stages > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hair) }
+  .prt-copy, .prt-stages > li + li .prt-copy { order: -1; align-self: center; padding: 32px var(--x4e-pad-x); border: 0 }
+  .prt-visual { display: grid; align-items: center; height: auto; min-height: 270px; padding: 28px; font-size: 14px; background: var(--prt-blue); background-blend-mode: overlay, normal }
+  .prt-visual > * { height: 176px }
 }
 @media (max-width: 560px) {
-  .prt-stages > li { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .prt-stages > li, .prt-points { grid-template-columns: minmax(0, 1fr) }
+  .prt-points .prt-copy { padding: 14px var(--x4e-pad-x) 24px }
+  .prt-points li + li { border-left: 0; border-top: 1px solid var(--hair) }
+  .prt-visual { min-height: 0; padding: 32px 24px }
 }
 @media (prefers-reduced-motion: reduce) {
   .prt-beam .prt-pulse { display: none }
@@ -4782,14 +4792,16 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .pst-tabs li + li { border-left: 1px solid var(--hair) }
 .pst-tabs button { position: relative; display: flex; flex-direction: column; justify-content: flex-start; font-family: inherit; width: 100%; height: 100%; padding: 28px 30px; border: 0; background: #F7F8FA; text-align: left; color: var(--ink); cursor: pointer; transition: background .25s }
 .pst-tabs button[aria-pressed='true'], .pst-tabs button:hover { background: #fff }
-.pst-tabs i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform-origin: left }
-.pst-tabs i.is-playing { animation: pst-fill linear both }
-@keyframes pst-fill { from { transform: scaleX(0) } }
+.pst-tabs i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p)); transition: transform linear }
+@starting-style { .pst-tabs i { transform: scaleX(0) } }
 .pst-tabs b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.01em }
 .pst-tabs span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--body-gray) }
 /* everything on the stage is sized in em off its width, so the scenes scale as one picture */
 .pst-stage { display: block; container-type: inline-size; min-height: 0; aspect-ratio: 1200 / 650 }
 @keyframes pst-in { from { opacity: 0; transform: translateY(8px) } }
+.pst-toggle { position: absolute; left: 12px; bottom: 5px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .25); color: #fff; cursor: pointer; transition: background .2s }
+.pst-toggle:hover { background: rgba(255, 255, 255, .4) }
+.pst-toggle svg { width: 14px; height: 14px }
 .pst-example { position: absolute; right: 16px; bottom: 10px; font-size: 12.5px; color: var(--ink) }
 
 /* the FinSynth app itself, after the dashboard prototype: rail, sessions, thread, side panel */
@@ -4798,7 +4810,6 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .fsa p, .fsa h3, .fsa ul, .fsa ol { margin: 0; padding: 0; list-style: none }
 .fsa h3, .fsa b { font-weight: 600 }
 .fsa small { font-size: .88em; color: var(--secondary) }
-.fsa button { font: inherit; color: inherit; cursor: pointer }
 .fsa table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 .fsa th { font-weight: 500; text-align: left }
 .fsa thead th { font-weight: 600 }
@@ -4829,14 +4840,22 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .fsa .fsa-user { padding: .9em 1.1em }
 .fsa-calls { display: grid; gap: .8em; color: #5B6577; font-size: .95em }
 .fsa-calls li { display: flex; align-items: center; gap: .6em; animation: pst-in .4s ease-out both }
-.fsa-late { animation: pst-in .5s 2.5s ease-out both }
+.fsa-turn { display: grid; gap: 1.3em; animation: pst-in .45s ease-out }
 .fsa-card { display: flex; align-items: center; gap: .9em; width: 100%; padding: 1em 1.1em; border: 1px solid var(--hair-strong); border-radius: .7em; background: #fff; text-align: left }
 .fsa-card > :nth-child(2) { flex: 1; min-width: 0 }
 .fsa-card b, .fsa-card small { display: block }
-button.fsa-card:hover, .fsa-card[aria-pressed='true'] { border-color: var(--accent) }
-.fsa-tile { flex: none; display: grid; place-items: center; width: 2.2em; height: 2.2em; border: 1px solid var(--hair-strong); border-radius: .45em }
-.fsa-xl { color: #17803D }
-.fsa-composer { flex: none; margin: 0 1.2em 1.2em; padding: .9em .9em .8em 1.1em; border: 1px solid var(--hair-strong); border-radius: .8em; box-shadow: 0 .3em 1em rgba(20, 34, 80, .06) }
+.fsa-card.is-on { border-color: var(--accent) }
+.fsa-tile { position: relative; flex: none; display: grid; place-items: center; width: 2.2em; height: 2.2em; border: 1px solid var(--hair-strong); border-radius: .45em }
+.fsa-kind { flex: none; padding: .35em .45em; border-radius: .35em; font-size: .72em; font-style: normal; font-weight: 600; line-height: 1.2; text-transform: uppercase; color: #fff }
+.fsa-kind--xlsx { background: #17803D }
+.fsa-kind--docx { background: #2B5FC1 }
+.fsa-kind--pdf { background: #C0372B }
+/* the pointer glides to whatever it is a child of, then that thing gives under the press */
+.fsa svg.fsa-pointer { position: absolute; z-index: 2; left: 60%; top: 55%; width: 1.8em; height: 1.8em; fill: var(--ink); stroke: #fff; stroke-width: 1.6; filter: drop-shadow(0 .15em .25em rgba(16, 34, 80, .35)); pointer-events: none; animation: fsa-glide .55s cubic-bezier(.3, .1, .2, 1) both }
+@keyframes fsa-glide { from { opacity: 0; transform: translate(7em, 5em) } 40% { opacity: 1 } }
+.fsa .is-pressed { position: relative; animation: fsa-press .3s .55s ease-out }
+@keyframes fsa-press { 50% { transform: scale(.94) } }
+.fsa-composer { flex: none; margin: 0 1.2em 1.2em; transition: border-color .25s, background .25s, box-shadow .25s; padding: .9em .9em .8em 1.1em; border: 1px solid var(--hair-strong); border-radius: .8em; box-shadow: 0 .3em 1em rgba(20, 34, 80, .06) }
 .fsa-composer > p { color: var(--secondary) }
 .fsa-composer > div { display: flex; align-items: center; justify-content: space-between; margin-top: .8em; color: #4A5568 }
 .fsa-composer > div b { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--accent); color: #fff }
@@ -4845,12 +4864,23 @@ button.fsa-card:hover, .fsa-card[aria-pressed='true'] { border-color: var(--acce
 .fsa-empty .fsa-composer { width: 46em; max-width: 92%; margin: 0; padding: 1.2em }
 .fsa-empty .fsa-composer > p { font-size: 1.15em; color: var(--ink) }
 .fsa-empty .fsa-composer > div { margin-top: 2em }
+.fsa-composer.is-over { border-color: var(--accent); background: #F6F8FF; box-shadow: 0 0 0 .3em var(--accent-soft) }
+.fsa-composer p em { font-style: normal; color: var(--secondary) }
+.fsa-composer p span { animation: fsa-word .12s linear both }
+@keyframes fsa-word { from { opacity: 0 } }
 .fsa-composer ul { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 1.2em }
-.fsa-composer li { display: flex; align-items: center; gap: .45em; padding: .4em .7em; border: 1px solid var(--hair-strong); border-radius: .5em; font-size: .95em; animation: pst-in .4s ease-out both }
-.fsa-composer li svg { color: var(--accent) }
+/* every file keeps its place from the start, so nothing jumps as they land */
+.fsa-composer li { position: relative; display: flex; align-items: center; gap: .5em; padding: .4em .7em .4em .45em; border: 1px solid var(--hair-strong); border-radius: .5em; background: #fff; font-size: .95em; visibility: hidden }
+.fsa-composer li.is-in { visibility: visible; animation: fsa-drop .95s cubic-bezier(.3, .1, .2, 1) both }
+@keyframes fsa-drop {
+  from { opacity: 0; transform: translate(20em, 15em) rotate(9deg) scale(1.35); box-shadow: 0 1.4em 2.4em -.4em rgba(16, 34, 110, .4) }
+  20% { opacity: 1 }
+  80% { transform: translate(0, -.3em) rotate(1.5deg) scale(1.12); box-shadow: 0 1em 1.8em -.4em rgba(16, 34, 110, .35) }
+}
+.fsa-composer li .fsa-pointer { animation: fsa-let-go .3s .85s both }
+@keyframes fsa-let-go { to { opacity: 0; transform: translate(1em, .8em) } }
 
 .fsa-panel { flex: 0 0 47%; display: flex; flex-direction: column; animation: pst-in .4s ease-out }
-.fsa-panel.fsa-late { animation: pst-in .5s 2.5s ease-out both }
 .fsa-panel h3 { font-size: 1.15em; line-height: 1.3 }
 .fsa-plan { flex: 1; padding: 1.5em 1.6em }
 .fsa-plan ol { display: grid; gap: 1.4em; margin-top: 1.4em }
@@ -4858,37 +4888,36 @@ button.fsa-card:hover, .fsa-card[aria-pressed='true'] { border-color: var(--acce
 .fsa-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .9em 1.2em; border-top: 1px solid var(--hair); color: var(--secondary) }
 .fsa-foot .fsa-go { display: flex; align-items: center; justify-content: center; gap: .5em; padding: .65em 1.1em; border: 0; border-radius: .5em; background: var(--accent); color: #fff; font-weight: 500 }
 .fsa-go:only-child { flex: 1 }
-.fsa-go:hover { background: var(--accent-deep) }
-.fsa-go:disabled { opacity: .55; cursor: default }
 
 .fsa-results { border: 1px solid var(--hair-strong) }
 .fsa-results th, .fsa-results td { padding: .75em .9em; border-top: 1px solid var(--hair) }
 .fsa-results thead { background: #F4F6FA }
-.fsa-results button { display: inline-flex; align-items: center; gap: .5em; margin: -.3em -.5em; padding: .3em .5em; border: 0; border-radius: .4em; background: none; color: var(--accent) }
-.fsa-results button:hover { background: var(--accent-soft) }
-.fsa-results button[aria-pressed='true'] { background: var(--accent); color: #fff }
-.fsa-results svg { width: 1em; height: 1em }
-.fsa-pager { display: flex; align-items: center; gap: .3em; padding: .15em; border: 1px solid var(--hair-strong); border-radius: .5em }
-.fsa-pager button { display: grid; place-items: center; width: 1.9em; height: 1.9em; padding: 0; border: 0; border-radius: .35em; background: none }
-.fsa-pager button:hover { background: #F1F3F7 }
+.fsa-cite { position: relative; display: inline-flex; align-items: center; gap: .5em; margin: -.3em -.5em; padding: .3em .5em; border-radius: .4em; color: var(--accent); transition: background .2s, color .2s }
+.fsa-cite.is-on { background: var(--accent); color: #fff }
+.fsa-cite > svg:first-of-type { width: 1em; height: 1em }
+/* the highlight waits for the pointer to arrive */
+.fsa-cite, .fsa-filing tr > *, .fsa-filing p { transition-delay: .5s }
+.fsa-count { padding: .3em .7em; border: 1px solid var(--hair-strong); border-radius: .5em; font-variant-numeric: tabular-nums }
 .fsa-filing { padding: 1.6em }
 .fsa-filing table { margin-top: 1.4em }
 .fsa-filing th, .fsa-filing td { padding: .85em .7em; border-bottom: 1px solid var(--hair); font-weight: 400; transition: background .3s }
-.fsa-filing .is-cited > * { background: #DDE4FB; font-weight: 600 }
+.fsa-filing tr.is-cited > *, .fsa-filing p.is-cited { background: #DDE4FB }
+.fsa-filing p { margin-top: 1em; padding: .9em 1em; border-radius: .6em; transition: background .3s }
+.fsa-filing p > *, .fsa-note p > * { display: block }
+.fsa-filing p b, .fsa-note p b { margin-bottom: .25em }
+.fsa-note { flex: 1; min-height: 0; overflow: hidden; margin: 1.2em 1.2em 0; padding: 1.6em 1.8em; border: 1px solid var(--hair); border-bottom: 0; border-radius: .4em .4em 0 0 }
+.fsa-note p { margin-top: 1.4em }
+.fsa-note p span { color: #4A5568 }
 .fsa-head em { padding: .15em .6em; border-radius: 1em; font-size: .88em; font-style: normal; font-weight: 600 }
-.fsa-xl svg { display: block }
 .fsa-sheet { flex: 1; min-height: 0; overflow: hidden; padding: 1em }
 .fsa-sheet table { font-size: .92em }
 .fsa-sheet th, .fsa-sheet td { padding: .55em .6em; border: 1px solid #E8EBF1; white-space: nowrap }
 .fsa-sheet thead th, .fsa-sheet td:first-child { background: #F7F8FB }
 .fsa-sheet td:first-child { color: var(--secondary) }
 .fsa-sheet thead th:nth-child(2) { text-align: left }
-.fsa .is-added, .fsa-sheet .is-added > * { background: #DDF7E3; color: #14663A }
-.fsa .is-edited { background: #FFF4DF; color: #7A4A08 }
+.fsa .is-added { background: #DDF7E3; color: #14663A }
 .fsa .is-removed, .fsa-sheet .is-removed > * { background: #FDECEC; color: #B42323 }
 .fsa-sheet tr.is-removed > * { text-decoration: line-through }
-.fsa-sheet p { display: flex; gap: .6em; margin-top: 1em }
-.fsa-sheet p span { padding: .15em .6em; border-radius: .35em; font-size: .88em }
 
 @media (max-width: 900px) {
   .pst-head-side { flex: none }
@@ -4910,14 +4939,16 @@ button.fsa-card:hover, .fsa-card[aria-pressed='true'] { border-color: var(--acce
   .fsa-view { flex-direction: column }
   .fsa-panel { flex: 0 0 auto }
   .fsa-main:not(.fsa-empty) .fsa-composer { display: none }
-  .fsa-thread { gap: 1em; overflow-y: auto; scrollbar-width: none }
+  .fsa-thread { gap: 1em; }
   .fsa-filing, .fsa-plan { padding: 1.1em 1.2em }
   .fsa-filing table, .fsa-plan ol { margin-top: .8em; gap: .8em }
   .fsa-filing th, .fsa-filing td { padding: .5em }
   .fsa-sheet th, .fsa-sheet td { padding: .3em .4em }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fsa-view, .fsa-panel, .fsa-panel.fsa-late, .fsa-late, .fsa-calls li, .fsa-composer li { animation: none }
+  .fsa-view, .fsa-view *, .fsa .fsa-composer li.is-in { animation: none }
+  .fsa svg.fsa-pointer { display: none }
+  .pst-tabs i { transition: none }
 }
 
 /* ── solution pages (.sol on the page wrapper) ── */

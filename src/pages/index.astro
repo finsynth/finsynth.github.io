@@ -28,12 +28,12 @@ import { faqPage, softwareApplication, website } from '@/lib/schema'
     <Navbar client:load />
     <Hero client:load />
     <SectionRule />
-    <PartnershipSection client:visible />
-    <SectionRule />
     {/* the menu, the footer and older links still point at the two sections this one replaced */}
     <span id="excel"></span>
     <span id="fia-agent"></span>
     <ProductSection client:visible />
+    <SectionRule />
+    <PartnershipSection client:visible />
     <WhyAnalysts />
     <Testimonial client:visible />
     <SectionRule />
