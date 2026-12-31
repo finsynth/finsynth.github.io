@@ -1,6 +1,12 @@
 import HowStages from '@/components/shared/HowStages'
-import ExcelMark from '@/components/visuals/ExcelMark'
-import { ADDIN_URL, APP_HREF } from '@/components/layout/AskParts'
+import ProductCtas from '@/components/home/ProductCtas'
+import ProductProcess from '@/components/home/ProductProcess'
+import ProductSteps from '@/components/home/ProductSteps'
+import useVariant from '@/hooks/useVariant'
+
+/* The arrangement that ships. Preview the others with ?prod=grid|process|steps */
+const PROD_VARIANTS = ['grid', 'process', 'steps'] as const
+const PROD_DEFAULT = 'grid'
 
 // Same pillars as the solutions pages (src/data/solutions.ts), worded for any research team.
 const HOW = {
@@ -55,21 +61,8 @@ const HOW = {
 }
 
 export default function ProductSection({ id = 'product' }: { id?: string }) {
-  return (
-    <HowStages
-      id={id}
-      how={HOW}
-      closing={
-        <>
-          <a className="x4e-head-cta" href={ADDIN_URL} target="_blank" rel="noopener noreferrer">
-            <ExcelMark />
-            Install add-in
-          </a>
-          <a className="x4e-head-cta" href={APP_HREF} target="_blank" rel="noopener noreferrer">
-            Open web app
-          </a>
-        </>
-      }
-    />
-  )
+  const variant = useVariant('prod', PROD_VARIANTS, PROD_DEFAULT)
+  if (variant === 'process') return <ProductProcess id={id} />
+  if (variant === 'steps') return <ProductSteps id={id} />
+  return <HowStages id={id} how={HOW} closing={<ProductCtas />} />
 }

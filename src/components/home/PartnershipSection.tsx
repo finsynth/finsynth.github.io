@@ -1,85 +1,12 @@
-import type { ReactNode } from 'react'
-import { BOOK_URL } from '@/components/layout/AskParts'
+import PartnershipLayers from '@/components/home/PartnershipLayers'
+import PartnershipWorkspace from '@/components/home/PartnershipWorkspace'
+import { Copy, Cta, STAGES, Title } from '@/components/home/partnershipParts'
+import useReveal from '@/hooks/useReveal'
+import useVariant from '@/hooks/useVariant'
 
-function SetupVisual() {
-  return (
-    <ul className="prt-setup">
-      {[
-        'Your model and memo templates',
-        'Your sources and internal research',
-        'The workflows you run most',
-      ].map((item) => (
-        <li key={item}>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <path d="m3.5 8.4 3 3 6-6.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {item}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-// four working weeks, one check-in each
-function WeeksVisual() {
-  return (
-    <div className="prt-weeks">
-      {[1, 2, 3, 4].map((week) => (
-        <div key={week}>
-          <span className="prt-week-days">
-            {[1, 2, 3, 4, 5].map((day) => (
-              <i key={day} className={day === 3 ? 'is-on' : undefined} />
-            ))}
-          </span>
-          <span className="prt-week-label">Week {week}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function RequestVisual() {
-  return (
-    <div className="prt-thread">
-      <p className="prt-msg">Can we check a whole range of cells at once?</p>
-      <p className="prt-msg prt-msg--us">
-        <span className="prt-tag">Shipped</span>
-        Select the range and step through every source
-      </p>
-    </div>
-  )
-}
-
-/** `lane` is the x of each line at the top and bottom of the row, in % of the lane. */
-const STAGES: {
-  when: string
-  title: string
-  body: string
-  lane: [number, number]
-  visual: ReactNode
-}[] = [
-  {
-    when: 'Week one',
-    title: 'We learn how your firm works',
-    body: 'We go through your process with your team, then onboard everyone with your templates, sources and workflows in place',
-    lane: [18, 34],
-    visual: <SetupVisual />,
-  },
-  {
-    when: 'Every week',
-    title: 'We stay close',
-    body: 'A regular check-in with our team, so questions get answered while the work is still open',
-    lane: [34, 50],
-    visual: <WeeksVisual />,
-  },
-  {
-    when: 'As you work',
-    title: 'Your feedback gets built',
-    body: 'Tell us what would save your team time. Useful features ship fast and go straight into your workflow',
-    lane: [50, 50],
-    visual: <RequestVisual />,
-  },
-]
+/* The arrangement that ships. Preview the others with ?prt=lane|workspace|layers */
+const PRT_VARIANTS = ['lane', 'workspace', 'layers'] as const
+const PRT_DEFAULT = 'lane'
 
 /** Two lines, the client's team and ours, that close in row by row until they run as one. */
 function Lane({ from, to }: { from: number; to: number }) {
@@ -110,41 +37,53 @@ function Lane({ from, to }: { from: number; to: number }) {
   )
 }
 
+function StageText({ stage }: { stage: (typeof STAGES)[number] }) {
+  return (
+    <>
+      <span className="prt-when">{stage.when}</span>
+      <h3>{stage.title}</h3>
+      <p>{stage.body}</p>
+    </>
+  )
+}
+
+/* lane: sticky headline on the left, the two lines running down between the stages */
+function LaneLayout() {
+  const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
+  return (
+    <div className="x4e-frame prt-frame" ref={frameRef}>
+      <div className="prt-intro">
+        <div className="prt-intro-in x4e-reveal">
+          <Title />
+          <Copy />
+          <Cta />
+        </div>
+      </div>
+      <ol className="prt-stages">
+        {STAGES.map((s) => (
+          <li className="prt-stage" key={s.when}>
+            <Lane from={s.lane[0]} to={s.lane[1]} />
+            <div className="prt-stage-body">
+              <StageText stage={s} />
+              <div className="prt-visual" aria-hidden="true">
+                {s.visual}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+const LAYOUTS = { lane: LaneLayout, workspace: PartnershipWorkspace, layers: PartnershipLayers }
+
 export default function PartnershipSection({ id = 'partnership' }: { id?: string }) {
+  const Layout = LAYOUTS[useVariant('prt', PRT_VARIANTS, PRT_DEFAULT)]
   return (
     <section className="x4e-sec prt" id={id}>
       <div className="wrap">
-        <div className="x4e-frame prt-frame" data-reveal="0.08">
-          <div className="prt-intro">
-            <div className="prt-intro-in x4e-reveal">
-              <h2>
-                An extension of your <span className="ttl-hl">research team</span>
-              </h2>
-              <p>
-                FinSynth comes with the people who build it. We learn how your firm works, set it up
-                with you and keep improving it around your feedback
-              </p>
-              <a className="x4e-head-cta" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-                Talk to Us
-              </a>
-            </div>
-          </div>
-          <ol className="prt-stages">
-            {STAGES.map((s) => (
-              <li className="prt-stage" key={s.when}>
-                <Lane from={s.lane[0]} to={s.lane[1]} />
-                <div className="prt-stage-body">
-                  <span className="prt-when">{s.when}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                  <div className="prt-visual" aria-hidden="true">
-                    {s.visual}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <Layout />
       </div>
     </section>
   )
