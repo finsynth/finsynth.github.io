@@ -126,7 +126,7 @@ function Head({ how }: { how: How }) {
   )
 }
 
-function Grid({ steps, closing }: { steps: HowStep[]; closing?: ReactNode }) {
+function Grid({ steps }: { steps: HowStep[] }) {
   return (
     <div className="hw-grid-cols">
       {HOW_STAGES.map((st, i) => (
@@ -146,7 +146,6 @@ function Grid({ steps, closing }: { steps: HowStep[]; closing?: ReactNode }) {
                   <p>{p.body}</p>
                 </li>
               ))}
-            {closing && i === HOW_STAGES.length - 1 && <li className="hw-closing">{closing}</li>}
           </ul>
         </div>
       ))}
@@ -154,23 +153,14 @@ function Grid({ steps, closing }: { steps: HowStep[]; closing?: ReactNode }) {
   )
 }
 
-/** `closing` fills the empty third cell under Review, which otherwise stays open. */
-export default function HowStages({
-  how,
-  id,
-  closing,
-}: {
-  how: How
-  id?: string
-  closing?: ReactNode
-}) {
+export default function HowStages({ how, id }: { how: How; id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
   return (
     <section className="x4e-sec sol-how hw hw--grid" id={id}>
       <div className="wrap">
         <div className="x4e-frame" ref={frameRef}>
           <Head how={how} />
-          <Grid steps={how.steps || []} closing={closing} />
+          <Grid steps={how.steps || []} />
         </div>
       </div>
     </section>
