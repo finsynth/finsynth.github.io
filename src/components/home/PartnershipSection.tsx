@@ -21,18 +21,30 @@ function SetupVisual() {
   )
 }
 
-// four working weeks, one check-in each
-function WeeksVisual() {
+// bar heights in %, 0 while the other side is talking
+const YOU = [30, 55, 80, 45, 95, 60, 35, 0, 0, 0, 0, 0, 0, 0, 40, 75, 50, 90, 30, 0, 0, 0, 0, 0]
+const US = [0, 0, 0, 0, 0, 0, 0, 35, 70, 50, 100, 65, 85, 40, 0, 0, 0, 0, 0, 45, 90, 60, 75, 35]
+
+/** The weekly call as a voice trace: one row each, taking turns. */
+function CallVisual() {
   return (
-    <div className="prt-weeks">
-      {[1, 2, 3, 4].map((week) => (
-        <div key={week}>
-          <span className="prt-week-days">
-            {[1, 2, 3, 4, 5].map((day) => (
-              <i key={day} className={day === 3 ? 'is-on' : undefined} />
+    <div className="prt-call">
+      <p>Weekly check-in</p>
+      {[
+        { who: 'You', bars: YOU },
+        { who: 'Us', bars: US },
+      ].map(({ who, bars }) => (
+        <div className={`prt-voice prt-voice--${who.toLowerCase()}`} key={who}>
+          <b>{who}</b>
+          <span>
+            {bars.map((h, i) => (
+              <i
+                key={i}
+                className={h ? 'is-on' : undefined}
+                style={{ height: h ? `${h}%` : undefined, animationDelay: `${i * 0.12}s` }}
+              />
             ))}
           </span>
-          <span className="prt-week-label">Week {week}</span>
         </div>
       ))}
     </div>
@@ -51,75 +63,95 @@ function RequestVisual() {
   )
 }
 
-/** `lane` is the x of each line at the top and bottom of the row, in % of the lane. */
-const STAGES: {
-  when: string
-  title: string
-  body: string
-  lane: [number, number]
-  visual: ReactNode
-}[] = [
+const STAGES: { when: string; title: string; body: string; visual: ReactNode }[] = [
   {
     when: 'Week one',
     title: 'We learn how your firm works',
     body: 'We go through your process with your team, then onboard everyone with your templates, sources and workflows in place',
-    lane: [18, 34],
     visual: <SetupVisual />,
   },
   {
     when: 'Every week',
     title: 'We stay close',
     body: 'A regular check-in with our team, so questions get answered while the work is still open',
-    lane: [34, 50],
-    visual: <WeeksVisual />,
+    visual: <CallVisual />,
   },
   {
     when: 'As you work',
     title: 'Your feedback gets built',
     body: 'Tell us what would save your team time. Useful features ship fast and go straight into your workflow',
-    lane: [50, 50],
     visual: <RequestVisual />,
   },
 ]
 
-/** Two lines, the client's team and ours, that close in row by row until they run as one. */
-function Lane({ from, to }: { from: number; to: number }) {
-  const merged = from === 50
-  const line = (a: number, b: number) => `M${a} 0V45C${a} 80 ${b} 65 ${b} 100`
+const MID = 165
+const STRANDS = [-48, -36, -24, -12, 0, 12, 24, 36, 48]
+/** One strand of light, from its own height on the left to the shared line at x = 1000. */
+const strand = (y: number) => `M-10 ${y}C420 ${y} 560 ${MID} 1000 ${MID}`
+/** Where the middle strands pass the centre of each column, in % of the 1200 x 330 box. */
+const NODES = [
+  { x: 16.67, y: 23.8 },
+  { x: 50, y: 40.8 },
+]
+
+/** Two beams, the client's team and ours, that close in until they run as one. */
+function Beams() {
   return (
-    <div className="prt-lane" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
-        {!merged && <path className="prt-line prt-line--you" d={line(from, to)} />}
-        <path className="prt-line" d={line(100 - from, 100 - to)} />
+    <div className="prt-beams" aria-hidden="true">
+      <svg viewBox="0 0 1200 330" preserveAspectRatio="none" fill="none">
+        {[
+          { side: 'you', y: 70 },
+          { side: 'us', y: 260 },
+        ].map(({ side, y }) => (
+          <g className={`prt-beam prt-beam--${side}`} key={side}>
+            <path className="prt-glow" d={strand(y)} />
+            {STRANDS.map((off) => (
+              <path key={off} d={strand(y + off)} opacity={off ? 0.6 - Math.abs(off) / 110 : 1} />
+            ))}
+            {[-24, 0, 24].map((off, i) => (
+              <path
+                className="prt-pulse"
+                key={off}
+                d={strand(y + off)}
+                pathLength={100}
+                style={{ animationDelay: `${i * -1.7}s` }}
+              />
+            ))}
+          </g>
+        ))}
+        <g className="prt-beam prt-beam--one">
+          <path className="prt-glow" d={`M930 ${MID}H1210`} />
+          <path d={`M985 ${MID}H1210`} />
+        </g>
       </svg>
-      {merged ? (
-        <span className="prt-node prt-node--one" style={{ left: '50%' }}>
-          <b>One team</b>
+      {NODES.map(({ x, y }, i) => (
+        <span key={x}>
+          <i className="prt-tie" style={{ left: `${x}%`, top: `${y}%` }} />
+          <i className="prt-node" style={{ left: `${x}%`, top: `${y}%` }}>
+            {i === 0 && <b>You</b>}
+          </i>
+          <i className="prt-node prt-node--us" style={{ left: `${x}%`, top: `${100 - y}%` }}>
+            {i === 0 && <b>Us</b>}
+          </i>
         </span>
-      ) : (
-        <>
-          <span className="prt-tie" style={{ left: `${from}%`, right: `${from}%` }} />
-          <span className="prt-node prt-node--you" style={{ left: `${from}%` }}>
-            {from === 18 && <b>You</b>}
-          </span>
-          <span className="prt-node" style={{ left: `${100 - from}%` }}>
-            {from === 18 && <b>Us</b>}
-          </span>
-        </>
-      )}
+      ))}
+      <i className="prt-tie" style={{ left: '83.33%', top: '50%' }} />
+      <i className="prt-node prt-node--one" style={{ left: '83.33%', top: '50%' }}>
+        <b>One team</b>
+      </i>
     </div>
   )
 }
 
-/** Sticky headline on the left, the two lines running down between the stages. */
+/** The shared section format: head row, stage, then one column of copy per stage of the work. */
 export default function PartnershipSection({ id = 'partnership' }: { id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
   return (
     <section className="x4e-sec" id={id}>
       <div className="wrap">
-        <div className="x4e-frame prt-frame" ref={frameRef}>
-          <div className="prt-intro">
-            <div className="prt-intro-in x4e-reveal">
+        <div className="x4e-frame prt" ref={frameRef}>
+          <div className="x4e-head x4e-reveal">
+            <div className="x4e-head-copy">
               <h2>
                 An extension of your <span className="ttl-hl">research team</span>
               </h2>
@@ -127,26 +159,30 @@ export default function PartnershipSection({ id = 'partnership' }: { id?: string
                 FinSynth comes with the people who build it. We learn how your firm works, set it up
                 with you and keep improving it around your feedback
               </p>
-              <a className="x4e-head-cta" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-                Talk to Us
-              </a>
             </div>
+            <a className="x4e-head-cta" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+              Talk to Us
+            </a>
           </div>
-          <ol className="prt-stages">
-            {STAGES.map((s) => (
-              <li className="prt-stage" key={s.when}>
-                <Lane from={s.lane[0]} to={s.lane[1]} />
-                <div className="prt-stage-body">
-                  <span className="prt-when">{s.when}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
+          <div className="prt-body">
+            <div className="prt-ground">
+              <Beams />
+            </div>
+            <ol className="prt-stages">
+              {STAGES.map((s) => (
+                <li key={s.when}>
                   <div className="prt-visual" aria-hidden="true">
                     {s.visual}
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <div className="prt-copy">
+                    <span className="prt-when">{s.when}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
