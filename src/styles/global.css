@@ -4699,10 +4699,7 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 /* ════════ PARTNERSHIP (src/components/home/PartnershipSection.tsx) ════════ */
 .prt .x4e-head-copy p { margin: 18px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--secondary) }
 /* the beams are the top 27.5cqw of the ground; the cards start just under them and the copy follows below the blue */
-.prt-body {
-  --prt-blue: url('/assets/img/grain.svg') 0 0 / 320px 320px, linear-gradient(196deg, #2F55D6 0%, #1B34A6 38%, #2F55D6 74%, #79A8F2 100%);
-  container-type: inline-size; border-top: 1px solid var(--hair);
-}
+.prt-body { container-type: inline-size; border-top: 1px solid var(--hair) }
 .prt-ground {
   height: 45cqw; overflow: hidden;
   background:
@@ -4729,18 +4726,10 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .prt-tie { position: absolute; bottom: 0; border-left: 1px solid rgba(255, 255, 255, .5) }
 
 .prt-stages { position: relative; list-style: none; margin: -18.5cqw 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.prt-stages > li { display: flex; flex-direction: column }
+.prt-stages > li { display: grid }
+.prt-stages .hw-cards > li:last-child { border-bottom: 0 }
 .prt-visual { height: 18.5cqw; padding: 0 2.6cqw; font-size: 1.16cqw; line-height: 1.4; color: var(--ink) }
 .prt-visual > * { height: 16cqw; margin: 0; border-radius: .9em; background: #fff; box-shadow: 0 .8em 1.8em -.6em rgba(16, 34, 110, .5) }
-.prt-copy { flex: 1; padding: 34px var(--x4e-pad-x) 48px }
-.prt-stages > li + li .prt-copy { border-left: 1px solid var(--hair); padding-left: 34px }
-.prt-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair) }
-.prt-points li + li { border-left: 1px solid var(--hair); padding-left: 34px }
-.prt-points .prt-copy { align-self: stretch; padding-top: 24px; padding-bottom: 40px }
-.prt-points h3 { font-size: 20px }
-.prt-when { font-size: 14px; font-weight: 500; color: var(--accent) }
-.prt-copy h3 { margin: 10px 0 0; font-family: var(--font-display); font-weight: 450; font-size: 24px; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; color: var(--ink) }
-.prt-copy p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body-gray) }
 
 .prt-setup { list-style: none; padding: 0; display: grid }
 .prt-visual .prt-setup li { display: flex; align-items: center; gap: .8em; padding: 0 1.4em }
@@ -4760,20 +4749,26 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 .prt-msg--us { justify-self: end; background: var(--accent-soft) }
 .prt-tag { display: block; margin-bottom: .1em; font-size: .9em; font-weight: 500; color: var(--accent) }
 
+/* heads and cards line up across the three stages */
+@media (min-width: 901px) {
+  .prt-stages { grid-template-rows: auto auto 1fr 1fr }
+  .prt-stages > li { grid-row: 1 / -1; grid-template-rows: subgrid }
+  .prt-set { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid }
+  .prt-stages > li + li .prt-set { border-left: 1px solid var(--hair) }
+}
 /* below three columns, the beams keep the stage and each card sits with its own copy */
 @media (max-width: 900px) {
   .prt-ground, .prt-beams { height: clamp(210px, 34cqw, 300px) }
   .prt-tie { display: none }
   .prt-stages { margin: 0; grid-template-columns: minmax(0, 1fr) }
-  .prt-stages > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hair) }
-  .prt-copy, .prt-stages > li + li .prt-copy { order: -1; align-self: center; padding: 32px var(--x4e-pad-x); border: 0 }
-  .prt-visual { display: grid; align-items: center; height: auto; min-height: 270px; padding: 28px; font-size: 14px; background: var(--prt-blue); background-blend-mode: overlay, normal }
+  .prt-stages > li { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hair) }
+  .prt-set { order: -1 }
+  .prt-visual { display: grid; align-items: center; height: auto; min-height: 270px; padding: 28px; font-size: 14px; background: url('/assets/img/grain.svg') 0 0 / 320px 320px, linear-gradient(196deg, #2F55D6 0%, #1B34A6 38%, #2F55D6 74%, #79A8F2 100%); background-blend-mode: overlay, normal }
   .prt-visual > * { height: 176px }
 }
 @media (max-width: 560px) {
-  .prt-stages > li, .prt-points { grid-template-columns: minmax(0, 1fr) }
-  .prt-points .prt-copy { padding: 14px var(--x4e-pad-x) 24px }
-  .prt-points li + li { border-left: 0; border-top: 1px solid var(--hair) }
+  .prt-stages > li { grid-template-columns: minmax(0, 1fr) }
+  .prt-set { order: 0 }
   .prt-visual { min-height: 0; padding: 32px 24px }
   .prt-node b { bottom: calc(100% + 9px); padding: 4px 10px; font-size: 14px }
   .prt-node--one b { bottom: calc(100% + 14px); font-size: 15px }
@@ -4783,85 +4778,16 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
   .prt-voice i.is-on { animation: none }
 }
 
-.prt-ask { display: flex; flex-direction: column; justify-content: space-between; padding: 1.4em }
-.prt-ask p { margin: 0; font-size: 1.1em }
-.prt-ask div { display: flex; align-items: center; gap: .5em }
-.prt-ask span { padding: .25em .7em; border: 1px solid var(--hair); border-radius: .5em; color: var(--secondary) }
-.prt-ask svg { width: 2.2em; height: 2.2em; margin-left: auto; padding: .5em; border-radius: 50%; background: var(--accent); color: #fff }
-.prt-flow { list-style: none; padding: 0; display: grid }
-.prt-flow li { position: relative; display: flex; align-items: center; padding: 0 1.4em 0 3.4em }
-.prt-flow li::before { content: ''; position: absolute; left: 1.5em; top: calc(50% - .35em); width: .7em; height: .7em; border-radius: 50%; background: #C9D6F5 }
-.prt-flow li::after { content: ''; position: absolute; left: 1.85em; top: calc(50% + .6em); height: calc(100% - 1.2em); border-left: 1px solid var(--hair) }
-.prt-flow li:last-child { font-weight: 500 }
-.prt-flow li:last-child::before { background: var(--accent) }
-.prt-flow li:last-child::after { display: none }
-
-/* ── the scroll-led layouts being compared (/?prt=draw, pin, rows) ── */
-.prt-pin, .prt-rows {
-  --prt-blue: url('/assets/img/grain.svg') 0 0 / 320px 320px, linear-gradient(196deg, #2F55D6 0%, #1B34A6 38%, #2F55D6 74%, #79A8F2 100%);
-  margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair);
-}
-.prt-rows > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); container-type: inline-size }
-.prt-rows > li + li { border-top: 1px solid var(--hair) }
-.prt-rows .prt-copy, .prt-pin .prt-copy { align-self: center; padding: 48px var(--x4e-pad-x) }
-.prt-rows .prt-copy p, .prt-pin .prt-copy p { max-width: 46ch; font-size: 16px }
-.prt-rows .prt-visual { display: grid; place-items: center; height: 34cqw; padding: 0; font-size: 1.35cqw; background: var(--prt-blue); background-blend-mode: overlay, normal }
-.prt-rows .prt-visual > * { width: 34cqw; height: 18.5cqw }
-
-.prt-pin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.prt-pin-steps { list-style: none; margin: 0; padding: 24vh 0 }
-.prt-pin-steps > li { display: grid; min-height: 52vh }
-.prt-pin-steps .prt-visual { display: none }
-.prt-pin-steps .prt-copy { opacity: .28; transition: opacity .45s ease }
-.prt-pin-steps .is-in .prt-copy { opacity: 1 }
-.prt-pin-screen { position: sticky; top: 0; height: 100vh; container-type: inline-size; overflow: hidden; background: var(--prt-blue); background-blend-mode: overlay, normal }
-.prt-pin-screen > div { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: translateY(48px); transition: opacity .4s ease, transform .6s cubic-bezier(.32, .72, 0, 1) }
-.prt-pin-screen > .is-past { transform: translateY(-48px) }
-.prt-pin-screen > .is-in { opacity: 1; transform: none }
-.prt-pin-screen .prt-visual { height: auto; padding: 0; font-size: 2.9cqw }
-.prt-pin-screen .prt-visual > * { width: 74cqw; height: 41cqw }
-
-/* the lanes with HowStages' numbered heads and icon cards under them, on shared rows */
-.prt-stages .hw-cards > li:last-child { border-bottom: 0 }
-@media (min-width: 901px) {
-  .prt-rows > li:nth-child(even) .prt-copy { order: 2 }
-  .prt-stages--grid { grid-template-rows: auto auto 1fr 1fr }
-  .prt-stages--grid > li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid }
-  .prt-set { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid }
-  .prt-stages--grid > li + li .prt-set { border-left: 1px solid var(--hair) }
-}
-@media (max-width: 900px) {
-  .prt-pin { display: block }
-  .prt-pin-screen { display: none }
-  .prt-pin-steps { padding: 0 }
-  .prt-pin-steps > li { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .prt-pin-steps > li + li { border-top: 1px solid var(--hair) }
-  .prt-pin-steps .prt-copy { opacity: 1 }
-  .prt-pin-steps .prt-visual { display: grid }
-  .prt-rows .prt-copy, .prt-pin .prt-copy { order: 0; padding: 32px var(--x4e-pad-x) }
-  .prt-rows .prt-visual { height: auto; padding: 28px; font-size: 14px }
-  .prt-rows .prt-visual > * { width: 100%; height: 176px }
-  .prt-set { order: -1; border: 0 }
-}
-@media (max-width: 560px) {
-  .prt-rows > li, .prt-pin-steps > li { grid-template-columns: minmax(0, 1fr) }
-  .prt-rows .prt-visual { padding: 32px 24px }
-  .prt-set { order: 0 }
-}
-
+/* drawn by the scroll: PartnershipSection sets --drawn and is-in */
 @media (prefers-reduced-motion: no-preference) {
-  .prt-draw .prt-beams { clip-path: inset(0 calc(100% - var(--drawn, 0) * 100%) 0 0) }
-  .prt-draw .prt-visual > *, .prt-draw .hw-grid-head > *, .prt-draw .hw-card > *, .prt-rows .prt-copy, .prt-rows .prt-visual > * { opacity: 0 }
-  .prt-draw .is-in .prt-visual > *, .prt-draw .is-in .hw-grid-head > *, .prt-draw .hw-card.is-in > *,
-  .prt-rows .is-in .prt-copy, .prt-rows .is-in .prt-visual > * { animation: sectionRise .7s cubic-bezier(.32, .72, 0, 1) var(--d, 0s) both }
-  .prt-draw .is-in .hw-grid-head > *, .prt-rows .is-in .prt-visual > * { --d: .14s }
+  .prt-beams { clip-path: inset(0 calc(100% - var(--drawn, 0) * 100%) 0 0) }
+  .prt-visual > *, .prt-set .hw-grid-head > *, .prt-set .hw-card > * { opacity: 0 }
+  .prt-stages > .is-in .prt-visual > *, .prt-stages > .is-in .prt-set .hw-grid-head > *, .prt-set .hw-card.is-in > * { animation: sectionRise .7s cubic-bezier(.32, .72, 0, 1) var(--d, 0s) both }
+  .prt-stages > .is-in .prt-set .hw-grid-head > * { --d: .14s }
   /* then what is on the card, line by line */
-  :is(.prt-draw, .prt-rows, .prt-pin-screen) .is-in .prt-visual > * > * { animation: sectionRise .55s cubic-bezier(.32, .72, 0, 1) .3s both }
-  :is(.prt-draw, .prt-rows, .prt-pin-screen) .is-in .prt-visual > * > :nth-child(2) { animation-delay: .5s }
-  :is(.prt-draw, .prt-rows, .prt-pin-screen) .is-in .prt-visual > * > :nth-child(3) { animation-delay: .7s }
-}
-@media (prefers-reduced-motion: reduce) {
-  .prt-pin-screen > div, .prt-pin-steps .prt-copy { transition: none }
+  .prt-stages > .is-in .prt-visual > * > * { animation: sectionRise .55s cubic-bezier(.32, .72, 0, 1) .3s both }
+  .prt-stages > .is-in .prt-visual > * > :nth-child(2) { animation-delay: .5s }
+  .prt-stages > .is-in .prt-visual > * > :nth-child(3) { animation-delay: .7s }
 }
 
 /* ════════ PRODUCT (src/components/home/ProductSection.tsx) ════════ */

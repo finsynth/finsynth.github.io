@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { BOOK_URL } from '@/components/layout/AskParts'
 import useReveal from '@/hooks/useReveal'
 
@@ -63,107 +63,56 @@ function RequestVisual() {
   )
 }
 
-/** What people who already know research sound like: the request needs no explaining. */
-function KnowVisual() {
-  return (
-    <div className="prt-thread">
-      <p className="prt-msg">Use our adjusted EBITDA, not the reported one</p>
-      <p className="prt-msg prt-msg--us">
-        Got it. We will add back stock comp, the way your model does
-      </p>
-    </div>
-  )
-}
+type Card = { title: string; body: string; icon: string }
 
-function FirstQuestionVisual() {
-  return (
-    <div className="prt-ask">
-      <p>What changed in guidance since last quarter?</p>
-      <div>
-        <span>Filings</span>
-        <span>Transcripts</span>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M8 12.5v-9M4 7.2l4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-    </div>
-  )
-}
-
-function NewAiVisual() {
-  return (
-    <ol className="prt-flow">
-      <li>A new AI capability arrives</li>
-      <li>We fit it to research work</li>
-      <li>It shows up in your workflow</li>
-    </ol>
-  )
-}
-
-const STAGES: { when: string; title: string; body: string; visual: ReactNode }[] = [
+// each stage of the work, with what it brings; icons are 16 x 16 paths
+const STAGES: { when: string; visual: ReactNode; cards: Card[] }[] = [
   {
     when: 'Week one',
-    title: 'We learn how your firm works',
-    body: 'We go through your process with your team, then onboard everyone with your templates, sources and workflows in place',
     visual: <SetupVisual />,
+    cards: [
+      {
+        title: 'We learn how your firm works',
+        body: 'We go through your process with your team, then onboard everyone with your templates, sources and workflows in place',
+        icon: 'M3 13.5v-11h6v11M9 6h4v7.5M1.5 13.5h13M5 5h2M5 7.5h2M5 10h2',
+      },
+      {
+        title: 'Ready on day one',
+        body: 'Global coverage works out of the box. Your team can start with its first question',
+        icon: 'M9 2 3.5 9h4L7 14l5.5-7h-4z',
+      },
+    ],
   },
   {
     when: 'Every week',
-    title: 'We stay close',
-    body: 'A regular check-in with our team, so questions get answered while the work is still open',
     visual: <CallVisual />,
+    cards: [
+      {
+        title: 'We stay close',
+        body: 'A regular check-in with our team, so questions get answered while the work is still open',
+        icon: 'M2.5 3h11v7.5H8l-3 2.5v-2.5H2.5zM5.5 6h5M5.5 8h3',
+      },
+      {
+        title: 'Built by people who know research',
+        body: 'Our team has spent years in finance, so we already know how investment teams work',
+        icon: 'M2 11.5 6.5 7l3 3L14 4.5M10.5 4.5H14V8',
+      },
+    ],
   },
   {
     when: 'As you work',
-    title: 'Your feedback gets built',
-    body: 'Tell us what would save your team time. Useful features ship fast and go straight into your workflow',
     visual: <RequestVisual />,
-  },
-]
-
-// what a firm gets from us whichever stage it is at
-const POINTS: { title: string; body: string; visual: ReactNode }[] = [
-  {
-    title: 'Built by people who know research',
-    body: 'Our team has spent years in finance, so we already know how investment teams work',
-    visual: <KnowVisual />,
-  },
-  {
-    title: 'Ready on day one',
-    body: 'Global coverage works out of the box. Your team can start with its first question',
-    visual: <FirstQuestionVisual />,
-  },
-  {
-    title: 'Better as AI moves forward',
-    body: 'We bring new AI capabilities into FinSynth and fit them to your work as they arrive',
-    visual: <NewAiVisual />,
-  },
-]
-
-type Step = { when?: string; title: string; body: string; visual: ReactNode }
-const STEPS: Step[] = [...STAGES, ...POINTS]
-
-// each stage with the point that belongs to it, and the icon paths (16 x 16) for the pair
-const COLUMNS: { cards: [Step, Step]; icons: [string, string] }[] = [
-  {
-    cards: [STAGES[0], POINTS[1]],
-    icons: [
-      'M3 13.5v-11h6v11M9 6h4v7.5M1.5 13.5h13M5 5h2M5 7.5h2M5 10h2',
-      'M9 2 3.5 9h4L7 14l5.5-7h-4z',
-    ],
-  },
-  {
-    cards: [STAGES[1], POINTS[0]],
-    icons: [
-      'M2.5 3h11v7.5H8l-3 2.5v-2.5H2.5zM5.5 6h5M5.5 8h3',
-      'M2 11.5 6.5 7l3 3L14 4.5M10.5 4.5H14V8',
-    ],
-  },
-  {
-    cards: [STAGES[2], POINTS[2]],
-    icons: [
-      'M8 10V2.5M5 5.5l3-3 3 3M2.5 9.5v4h11v-4',
-      'M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z',
+    cards: [
+      {
+        title: 'Your feedback gets built',
+        body: 'Tell us what would save your team time. Useful features ship fast and go straight into your workflow',
+        icon: 'M8 10V2.5M5 5.5l3-3 3 3M2.5 9.5v4h11v-4',
+      },
+      {
+        title: 'Better as AI moves forward',
+        body: 'We bring new AI capabilities into FinSynth and fit them to your work as they arrive',
+        icon: 'M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z',
+      },
     ],
   },
 ]
@@ -227,101 +176,15 @@ function Beams() {
   )
 }
 
-function StepCopy({ when, title, body }: Step) {
-  return (
-    <div className="prt-copy">
-      {when && <span className="prt-when">{when}</span>}
-      <h3>{title}</h3>
-      <p>{body}</p>
-    </div>
-  )
-}
-
-function StepVisual({ visual }: Step) {
-  return (
-    <div className="prt-visual" aria-hidden="true">
-      {visual}
-    </div>
-  )
-}
-
-/** The shipped layout: the beams, a card and copy per stage, then the three points. */
+/**
+ * The beams, then per stage a card and the copy in the format of HowStages: a numbered head and icon cards.
+ * Drawn by the scroll: the beams run left to right, each stage lands as they reach it, then the cards one by one.
+ */
 function Lanes() {
-  return (
-    <div className="prt-body">
-      <div className="prt-ground">
-        <Beams />
-      </div>
-      <ol className="prt-stages">
-        {STAGES.map((s) => (
-          <li key={s.title}>
-            <StepVisual {...s} />
-            <StepCopy {...s} />
-          </li>
-        ))}
-      </ol>
-      <ul className="prt-points">
-        {POINTS.map(({ title, body }) => (
-          <li className="prt-copy" key={title}>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-/** The lanes with the copy in the format of "Fast to draft. Faster to trust" (HowStages): a numbered head, then icon cards. */
-function LanesGrid() {
-  return (
-    <div className="prt-body">
-      <div className="prt-ground">
-        <Beams />
-      </div>
-      <ol className="prt-stages prt-stages--grid">
-        {COLUMNS.map(({ cards, icons }, i) => (
-          <li key={cards[0].title}>
-            <StepVisual {...cards[0]} />
-            <div className="prt-set">
-              <div className="hw-grid-head">
-                <span className="hw-num">0{i + 1}</span>
-                <h3>{cards[0].when}</h3>
-              </div>
-              <ul className="hw-cards">
-                {cards.map(({ title, body }, j) => (
-                  <li className="hw-card" key={title}>
-                    <svg
-                      className="hw-pico"
-                      viewBox="0 0 16 16"
-                      aria-hidden="true"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.3"
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
-                    >
-                      <path d={icons[j]} />
-                    </svg>
-                    <h4>{title}</h4>
-                    <p>{body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-/** Drawn by the scroll: the beams run left to right, each stage lands as they reach it, then the cards one by one. */
-function LanesOnScroll() {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const el = ref.current?.querySelector<HTMLElement>('.prt-body')
+    const el = ref.current
     if (!el) return
     const stages = el.querySelectorAll('.prt-stages > li')
     const cards = el.querySelectorAll('.hw-card')
@@ -358,89 +221,52 @@ function LanesOnScroll() {
   }, [])
 
   return (
-    <div className="prt-draw" ref={ref}>
-      <LanesGrid />
-    </div>
-  )
-}
-
-/** The copy scrolls on the left while one screen stays put on the right and changes with it. */
-function PinnedScreen() {
-  const listRef = useRef<HTMLOListElement>(null)
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    const items = [...(listRef.current?.children ?? [])]
-    // a line across the middle of the viewport: the step on it is the active one
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((e) => e.isIntersecting)
-        if (hit) setActive(items.indexOf(hit.target))
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
-    )
-    items.forEach((li) => io.observe(li))
-    return () => io.disconnect()
-  }, [])
-
-  return (
-    <div className="prt-pin">
-      <ol className="prt-pin-steps" ref={listRef}>
-        {STEPS.map((s, i) => (
-          <li className={i === active ? 'is-in' : undefined} key={s.title}>
-            <StepCopy {...s} />
-            <StepVisual {...s} />
+    <div className="prt-body" ref={ref}>
+      <div className="prt-ground">
+        <Beams />
+      </div>
+      <ol className="prt-stages">
+        {STAGES.map(({ when, visual, cards }, i) => (
+          <li key={when}>
+            <div className="prt-visual" aria-hidden="true">
+              {visual}
+            </div>
+            <div className="prt-set">
+              <div className="hw-grid-head">
+                <span className="hw-num">0{i + 1}</span>
+                <h3>{when}</h3>
+              </div>
+              <ul className="hw-cards">
+                {cards.map(({ title, body, icon }) => (
+                  <li className="hw-card" key={title}>
+                    <svg
+                      className="hw-pico"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    >
+                      <path d={icon} />
+                    </svg>
+                    <h4>{title}</h4>
+                    <p>{body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ol>
-      <div className="prt-pin-screen" aria-hidden="true">
-        {STEPS.map((s, i) => (
-          <div
-            className={i === active ? 'is-in' : i < active ? 'is-past' : undefined}
-            key={s.title}
-          >
-            <StepVisual {...s} />
-          </div>
-        ))}
-      </div>
     </div>
   )
-}
-
-function Row(step: Step) {
-  const ref = useReveal<HTMLLIElement>({ threshold: 0.35 })
-  return (
-    <li ref={ref}>
-      <StepCopy {...step} />
-      <StepVisual {...step} />
-    </li>
-  )
-}
-
-/** Copy and screen side by side, swapping sides on every row, as on the solutions pages. */
-function Rows() {
-  return (
-    <ol className="prt-rows">
-      {STEPS.map((s) => (
-        <Row key={s.title} {...s} />
-      ))}
-    </ol>
-  )
-}
-
-// layouts being compared: /?prt=draw, /?prt=pin and /?prt=rows; anything else is the shipped one
-const LAYOUTS: Record<string, () => ReactNode> = {
-  draw: LanesOnScroll,
-  pin: PinnedScreen,
-  rows: Rows,
 }
 
 /** The shared section format: head row, then the stages of the work and what comes with them. */
 export default function PartnershipSection({ id = 'partnership' }: { id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.02 })
-  const [layout, setLayout] = useState('')
-  useEffect(() => setLayout(new URLSearchParams(window.location.search).get('prt') ?? ''), [])
-  const Body = LAYOUTS[layout] ?? Lanes
 
   return (
     <section className="x4e-sec" id={id}>
@@ -460,7 +286,7 @@ export default function PartnershipSection({ id = 'partnership' }: { id?: string
               Contact Sales
             </a>
           </div>
-          <Body />
+          <Lanes />
         </div>
       </div>
     </section>
