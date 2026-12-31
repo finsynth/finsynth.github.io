@@ -4696,6 +4696,95 @@ astro-island:has(+ .wac-sec) > .x4e-sec { padding-bottom: 0 }
 @media (max-width: 900px) {
   .hw-head { flex-direction: column; align-items: flex-start }
 }
+/* homepage: the two ways in fill the cell under Review, so the frame closes there too */
+.hw-closing { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 12px; padding: 28px 30px 30px }
+@media (min-width: 901px) {
+  .hw--grid .hw-grid-col:has(.hw-closing) { border-bottom: 1px solid var(--hair) }
+}
+@media (max-width: 900px) { .hw-closing { padding: 24px var(--x4e-pad-x) 28px } }
+
+/* ════════ PARTNERSHIP (src/components/home/PartnershipSection.tsx) ════════ */
+.prt-frame { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
+.prt-intro { padding: clamp(48px, 7vh, 76px) var(--x4e-pad-x); border-right: 1px solid var(--hair) }
+.prt-intro-in { position: sticky; top: calc(var(--navbar-height) + 48px) }
+.prt-intro h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 450;
+  font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: var(--ls-display); color: var(--ink);
+  text-wrap: balance;
+}
+.prt-intro p { margin: 22px 0 32px; max-width: 42ch; font-size: 16px; line-height: 1.55; color: var(--secondary) }
+
+.prt-stages { list-style: none; margin: 0; padding: 0; --prt-node-y: 58px }
+.prt-stage { display: grid; grid-template-columns: 132px minmax(0, 1fr); padding: 0 var(--x4e-pad-x) 0 28px }
+.prt-stage-body { padding: 49px 0 44px 32px }
+.prt-stage + .prt-stage .prt-stage-body { border-top: 1px solid var(--hair) }
+.prt-when {
+  display: block; font-family: var(--font-mono); font-size: var(--fs-mono); line-height: 18px;
+  letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--accent);
+}
+.prt-stage h3 {
+  margin: 12px 0 0; font-family: var(--font-display); font-weight: 450;
+  font-size: 24px; line-height: 1.2; letter-spacing: var(--ls-display); color: var(--ink);
+}
+.prt-stage-body > p { margin: 10px 0 0; max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--body-gray) }
+
+/* the lane: ink is the client's team, accent is ours */
+.prt-lane { position: relative }
+.prt-lane svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.prt-line { stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+.prt-line--you { stroke: var(--ink) }
+.prt-stage:first-child .prt-lane svg { clip-path: inset(var(--prt-node-y) -2px 0) }
+.prt-stage:last-child .prt-lane svg {
+  -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent);
+}
+.prt-node {
+  position: absolute; top: var(--prt-node-y); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #fff;
+}
+.prt-node--you { background: var(--ink) }
+.prt-node--one { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px }
+.prt-node b {
+  position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%);
+  font-family: var(--font-mono); font-weight: 400; font-size: var(--fs-mono); line-height: 1;
+  letter-spacing: var(--ls-mono); text-transform: uppercase; white-space: nowrap; color: var(--ink);
+}
+.prt-node--one b { bottom: auto; top: 100%; padding: 12px 0 4px; background: #fff }
+.prt-tie { position: absolute; top: var(--prt-node-y); border-top: 1px dashed var(--hair-strong) }
+
+.prt-visual { margin-top: 24px; font-size: 14px; line-height: 1.4; color: var(--ink) }
+.prt-setup { list-style: none; margin: 0; padding: 0; max-width: 400px; border: 1px solid var(--hair); border-radius: 10px }
+.prt-setup li { display: flex; align-items: center; gap: 10px; padding: 11px 14px }
+.prt-setup li + li { border-top: 1px solid var(--hair) }
+.prt-setup svg { flex: none; width: 16px; height: 16px; color: var(--accent) }
+.prt-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 400px }
+.prt-week-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px }
+.prt-week-days i { height: 26px; border-radius: 3px; background: #EEF0F2 }
+.prt-week-days i.is-on { background: var(--accent) }
+.prt-week-label { display: block; margin-top: 8px; font-size: 12px; color: var(--secondary) }
+.prt-thread { display: grid; gap: 8px; max-width: 400px }
+.prt-msg { margin: 0; justify-self: start; padding: 10px 14px; border-radius: 10px; background: #EEF0F2 }
+.prt-msg--us { justify-self: end; background: var(--accent-soft) }
+.prt-tag { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 500; color: var(--accent) }
+
+@media (max-width: 1100px) {
+  .prt-frame { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) }
+  .prt-intro h2 { font-size: 36px }
+  .prt-stage { grid-template-columns: 84px minmax(0, 1fr); padding-left: 18px }
+  .prt-stage-body { padding-left: 22px }
+}
+@media (max-width: 900px) {
+  .prt-frame { grid-template-columns: minmax(0, 1fr) }
+  .prt-intro { padding: 48px var(--x4e-pad-x) 40px; border-right: 0; border-bottom: 1px solid var(--hair) }
+  .prt-intro-in { position: static }
+}
+@media (max-width: 560px) {
+  .prt-intro h2 { font-size: 32px }
+  .prt-stage { grid-template-columns: 72px minmax(0, 1fr); padding: 0 24px 0 12px }
+  .prt-stage-body { padding-left: 18px }
+  .prt-stage h3 { font-size: 21px }
+  .prt-weeks { gap: 9px }
+  .prt-week-days { gap: 2px }
+}
 /* ── solution pages (.sol on the page wrapper) ── */
 .sol .sol-how .x4e-head { justify-content: center; align-items: center }
 .sol .sol-how .x4e-head-copy { text-align: center }

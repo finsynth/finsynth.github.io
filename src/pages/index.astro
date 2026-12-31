@@ -1,12 +1,11 @@
 ---
-import { getImage } from 'astro:assets'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Navbar from '@/components/layout/Navbar'
 import Hero from '@/components/home/Hero'
 import SectionRule from '@/components/layout/SectionRule'
-import ExcelSection from '@/components/home/ExcelSection'
+import PartnershipSection from '@/components/home/PartnershipSection'
+import ProductSection from '@/components/home/ProductSection'
 import WhyAnalysts from '@/components/home/WhyAnalysts'
-import FiaAgentSection from '@/components/home/FiaAgentSection'
 import Testimonial from '@/components/shared/Testimonial'
 import Security from '@/components/home/Security'
 import PlansSection from '@/components/home/PlansSection'
@@ -17,9 +16,6 @@ import ScrollNextButton from '@/components/layout/ScrollNextButton'
 import JsonLd from '@/components/seo/JsonLd.astro'
 import { FAQS } from '@/data/faq'
 import { faqPage, softwareApplication, website } from '@/lib/schema'
-import fiaWorkspace from '@/assets/img/fia-workspace.webp'
-
-const fiaShot = await getImage({ src: fiaWorkspace, format: 'webp', quality: 80, widths: [640, 960, 1280, 1800, 2000] })
 ---
 
 <BaseLayout>
@@ -32,10 +28,13 @@ const fiaShot = await getImage({ src: fiaWorkspace, format: 'webp', quality: 80,
     <Navbar client:load />
     <Hero client:load />
     <SectionRule />
-    <ExcelSection client:visible />
-    <WhyAnalysts />
+    <PartnershipSection />
     <SectionRule />
-    <FiaAgentSection shot={{ src: fiaShot.src, srcSet: fiaShot.srcSet.attribute }} />
+    {/* the menu, the footer and older links still point at the two sections this one replaced */}
+    <span id="excel"></span>
+    <span id="fia-agent"></span>
+    <ProductSection client:visible />
+    <WhyAnalysts />
     <Testimonial client:visible />
     <SectionRule />
     <Security />
