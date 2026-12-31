@@ -1,10 +1,10 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import ExcelMark from '@/components/visuals/ExcelMark'
 import { ADDIN_URL, APP_HREF } from '@/components/layout/AskParts'
 import useAutoplay from '@/hooks/useAutoplay'
 import useReveal from '@/hooks/useReveal'
 
-const DWELL = 7000
+const DWELL = 8000
 
 const STEPS = [
   {
@@ -29,81 +29,127 @@ const Check = () => (
 
 const ASK = 'Write the Q3 earnings update for Northwind, in our house format'
 
-const CONTEXT = [
-  ['Global coverage', 'Filings, transcripts, investor materials'],
-  ['Your documents', 'Broker notes, expert calls, internal research'],
-  ['Your templates', 'Models, comps and memos in your format'],
-  ['Your tools', 'Snowflake, Microsoft 365 and other MCP connectors'],
+/** The FinSynth chat: the ask at the top, the work and the answer inside it, the composer at the foot. */
+function Chat({ children }: { children: ReactNode }) {
+  return (
+    <div className="pst-card pst-chat">
+      <div className="pst-chat-ask">
+        <i />
+        <p>{ASK}</p>
+      </div>
+      <div className="pst-chat-body">{children}</div>
+      <div className="pst-chat-foot" aria-hidden="true">
+        <span>Ask FinSynth</span>
+        <b>Send ↵</b>
+      </div>
+    </div>
+  )
+}
+
+const DOCS = [
+  '10-Q',
+  'Q3 call',
+  'Your model',
+  'Expert call',
+  'Release',
+  'Broker note',
+  'Memo template',
+  'Q2 call',
 ]
 
-function ContextPane() {
+function AskScene() {
   return (
     <>
-      <div className="pst-left">
-        <h4>What FinSynth can use</h4>
-        <ul className="pst-ctx">
-          {CONTEXT.map(([name, sub]) => (
-            <li key={name}>
-              <span>
-                <b>{name}</b>
-                {sub}
-              </span>
-              <Check />
-            </li>
-          ))}
-        </ul>
+      <div className="pst-wall">
+        {[0, 1, 2, 3, 4, 5].map((col) => (
+          <div key={col}>
+            {[0, 1, 2, 3].map((row) => (
+              <div className="pst-doc" key={row}>
+                <b>{DOCS[(col * 3 + row) % DOCS.length]}</b>
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
-      <div className="pst-right pst-ask">
-        <h4>What are you working on?</h4>
-        <div className="pst-box">
-          <p>{ASK}</p>
-          <span>
-            <i>Expert calls</i>
-            <i>Earnings note</i>
-          </span>
-        </div>
+      <div className="pst-card pst-prompt">
+        <p>{ASK}</p>
+        <span>
+          <i>Filings</i>
+          <i>Expert calls</i>
+          <i>Your template</i>
+          <b>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </b>
+        </span>
       </div>
     </>
   )
 }
 
-const DONE = [
-  'Read the Q3 filing, release and call',
-  'Compared results with consensus',
-  'Checked guidance against last quarter',
-  'Wrote the note in your format',
+const CALLS = [
+  ['Read the Q3 results', 'Filing, release, call'],
+  ['Compared with consensus', 'Estimates'],
+  ['Checked guidance against last quarter', 'Q2 call'],
+  ['Built the update in your format', 'Your template'],
+]
+const ROWS = [
+  ['Revenue', '1,102', '1,196', '1,284'],
+  ['Growth', '6.1%', '7.8%', '9.4%'],
+  ['Gross margin', '41.2%', '41.9%', '42.6%'],
+  ['EBITDA', '214', '239', '268'],
 ]
 
-function RunPane() {
+/* the steps tick off one by one, then give way to the finished table; the timing is all in the CSS */
+function RunScene() {
   return (
-    <>
-      <div className="pst-left">
-        <p className="pst-bubble">{ASK}</p>
-        <ul className="pst-done">
-          {DONE.map((d, i) => (
-            <li key={d} style={{ animationDelay: `${0.3 + i * 0.6}s` }}>
-              <Check />
-              {d}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="pst-right">
-        <div className="pst-page">
-          <small>Your firm / Earnings note</small>
-          <h4>Northwind Q3: ahead of consensus, guidance raised</h4>
-          <i />
-          <i />
-          <i />
-          <small className="pst-chart-label">Revenue by quarter</small>
-          <div className="pst-bars">
-            {[52, 58, 67, 76, 88].map((h) => (
-              <b key={h} style={{ height: `${h}%` }} />
+    <Chat>
+      <div className="pst-run">
+        <div className="pst-calls">
+          <p>Working on it</p>
+          <ul>
+            {CALLS.map(([name, from], i) => (
+              <li key={name} style={{ animationDelay: `${0.3 + i * 0.7}s` }}>
+                <Check />
+                {name}
+                <em>{from}</em>
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+        <div className="pst-out">
+          <p>
+            <Check />
+            Northwind Q3 update, ready in your house format
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>$ million</th>
+                <th>Q1</th>
+                <th>Q2</th>
+                <th>Q3</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map(([name, ...cells]) => (
+                <tr key={name}>
+                  <th>{name}</th>
+                  {cells.map((c) => (
+                    <td key={c}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
-    </>
+    </Chat>
   )
 }
 
@@ -133,7 +179,7 @@ const PROSE = [
   ' and said gross margin is ',
 ]
 
-function ReviewPane({ onUse }: { onUse: () => void }) {
+function ReviewScene({ onUse }: { onUse: () => void }) {
   const [at, setAt] = useState(0)
   const cite = CITES[at]
   const go = (i: number) => {
@@ -141,9 +187,8 @@ function ReviewPane({ onUse }: { onUse: () => void }) {
     setAt((i + CITES.length) % CITES.length)
   }
   return (
-    <>
-      <div className="pst-left">
-        <h4>Northwind Q3 update</h4>
+    <div className="pst-audit">
+      <Chat>
         <p className="pst-prose">
           {PROSE.map((t, i) => (
             <Fragment key={t}>
@@ -154,9 +199,10 @@ function ReviewPane({ onUse }: { onUse: () => void }) {
             </Fragment>
           ))}
         </p>
-        <p className="pst-hint">Select a highlighted output to see its source</p>
-      </div>
-      <div className="pst-right">
+        <p className="pst-hint">Select a highlight to see its source</p>
+      </Chat>
+      <span className="pst-link" />
+      <div className="pst-card pst-source">
         <div className="pst-src-head">
           <b>{cite.source}</b>
           <span>
@@ -179,11 +225,11 @@ function ReviewPane({ onUse }: { onUse: () => void }) {
           <i />
         </div>
       </div>
-    </>
+    </div>
   )
 }
 
-/** Three steps across the top, one window underneath that changes with them. */
+/** Three steps across the top, one chat underneath that moves through them. */
 export default function ProductSection({ id = 'product' }: { id?: string }) {
   const frameRef = useReveal<HTMLDivElement>({ threshold: 0.08 })
   const { ref, step, pick, stop, playing } = useAutoplay<HTMLDivElement>(STEPS.length, DWELL)
@@ -238,17 +284,12 @@ export default function ProductSection({ id = 'product' }: { id?: string }) {
               ))}
             </ol>
             <div className="x4e-stage fiag-stage pst-stage">
-              <div className="pst-window">
-                <div className="pst-bar">
-                  Northwind Q3 update
-                  <span>Example</span>
-                </div>
-                <div className="pst-panes" key={step}>
-                  {step === 0 && <ContextPane />}
-                  {step === 1 && <RunPane />}
-                  {step === 2 && <ReviewPane onUse={stop} />}
-                </div>
+              <div className="pst-scene" key={step} aria-hidden={step < 2 || undefined}>
+                {step === 0 && <AskScene />}
+                {step === 1 && <RunScene />}
+                {step === 2 && <ReviewScene onUse={stop} />}
               </div>
+              <span className="pst-example">Example</span>
             </div>
           </div>
         </div>
