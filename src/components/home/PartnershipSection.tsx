@@ -177,7 +177,7 @@ export default function PartnershipSection({ id = 'partnership' }: { id?: string
               </p>
             </div>
             <a className="x4e-head-cta" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-              Talk to Us
+              Contact Sales
             </a>
           </div>
           <div className="prt-body">
